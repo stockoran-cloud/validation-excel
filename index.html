@@ -3,6 +3,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Validation Excel - DOM &amp; SD</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23107C41'/%3E%3Cpath d='M16 18h32v28H16z' fill='none' stroke='%23ffffff' stroke-width='3' rx='3'/%3E%3Cpath d='M16 27h32M27 18v28' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='46' cy='46' r='14' fill='%2321A366' stroke='%23ffffff' stroke-width='2.5'/%3E%3Cpath d='M40 46l4 4 8-8' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -28,6 +30,811 @@
             }
         }
     </script>
+    <style>
+        #app-loader {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            color: #ffffff;
+        }
+        #app-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .loader {
+            width: fit-content;
+            font-size: 56px;
+            font-family: system-ui, sans-serif;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #0000;
+            -webkit-text-stroke: 1.5px #34d399;
+            background:
+                radial-gradient(0.71em at 50% 1em, #10b981 99%, #0000 101%) calc(50% - 1em) 1em/2em 200% repeat-x text,
+                radial-gradient(0.71em at 50% -0.5em, #0000 99%, #10b981 101%) 50% 1.5em/2em 200% repeat-x text;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: 
+                l10-0 .8s linear infinite alternate,
+                l10-1 3.2s linear infinite;
+        }
+        .loader:before {
+            content: "ARVEA";
+        }
+        @keyframes l10-0 {
+            to { background-position-x: 50%, calc(50% + 1em); }
+        }
+        @keyframes l10-1 {
+            to { background-position-y: -.5em, 0; }
+        }
+
+        /* From Uiverse.io by omar49511 - https://uiverse.io/omar49511/dangerous-newt-42
+           MIT License, Copyright (c) omar49511 (Omar Reyes Zamudio) */
+        .uiverse-container-btn-file {
+            display: inline-flex;
+            position: relative;
+            justify-content: center;
+            align-items: center;
+            background-color: #307750;
+            color: #fff;
+            border-style: none;
+            padding: 0.75em 1.5em;
+            border-radius: 0.5em;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 4px 8px 10px -3px rgba(0, 0, 0, 0.356);
+            transition: all 250ms;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            shrink: 0;
+        }
+        .uiverse-container-btn-file input[type="file"] {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .uiverse-container-btn-file > svg {
+            margin-right: 0.75em;
+            flex-shrink: 0;
+        }
+        .uiverse-container-btn-file::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            border-radius: 0.5em;
+            background-color: #469b61;
+            z-index: -1;
+            transition: all 350ms;
+        }
+        .uiverse-container-btn-file:hover::before {
+            width: 100%;
+        }
+
+        /* From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82
+           MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) */
+        .uiverse-theme-switch {
+            --toggle-size: 13px;
+            --container-width: 5.625em;
+            --container-height: 2.5em;
+            --container-radius: 6.25em;
+            --container-light-bg: #3D7EAE;
+            --container-night-bg: #1D1F2C;
+            --circle-container-diameter: 3.375em;
+            --sun-moon-diameter: 2.125em;
+            --sun-bg: #ECCA2F;
+            --moon-bg: #C4C9D1;
+            --spot-color: #959DB1;
+            --circle-container-offset: calc((var(--circle-container-diameter) - var(--container-height)) / 2 * -1);
+            --stars-color: #fff;
+            --clouds-color: #F3FDFF;
+            --back-clouds-color: #AACADF;
+            --transition: .5s cubic-bezier(0, -0.02, 0.4, 1.25);
+            --circle-transition: .3s cubic-bezier(0, -0.02, 0.35, 1.17);
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .uiverse-theme-switch,
+        .uiverse-theme-switch *,
+        .uiverse-theme-switch *::before,
+        .uiverse-theme-switch *::after {
+            -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-size: var(--toggle-size);
+        }
+
+        .uiverse-theme-switch__container {
+            width: var(--container-width);
+            height: var(--container-height);
+            background-color: var(--container-light-bg);
+            border-radius: var(--container-radius);
+            overflow: hidden;
+            cursor: pointer;
+            -webkit-box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.45);
+            box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.45);
+            -webkit-transition: var(--transition);
+            -o-transition: var(--transition);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .uiverse-theme-switch__container::before {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            -webkit-box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset, 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
+            box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset, 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
+            border-radius: var(--container-radius);
+        }
+
+        .uiverse-theme-switch__checkbox {
+            display: none;
+        }
+
+        .uiverse-theme-switch__circle-container {
+            width: var(--circle-container-diameter);
+            height: var(--circle-container-diameter);
+            background-color: rgba(255, 255, 255, 0.1);
+            position: absolute;
+            left: var(--circle-container-offset);
+            top: var(--circle-container-offset);
+            border-radius: var(--container-radius);
+            -webkit-box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1), 0 0 0 1.25em rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1), 0 0 0 1.25em rgba(255, 255, 255, 0.1);
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-transition: var(--circle-transition);
+            -o-transition: var(--circle-transition);
+            transition: var(--circle-transition);
+            pointer-events: none;
+        }
+
+        .uiverse-theme-switch__sun-moon-container {
+            pointer-events: auto;
+            position: relative;
+            z-index: 2;
+            width: var(--sun-moon-diameter);
+            height: var(--sun-moon-diameter);
+            margin: auto;
+            border-radius: var(--container-radius);
+            background-color: var(--sun-bg);
+            -webkit-box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
+            box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
+            -webkit-filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25)) drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
+            filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25)) drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
+            overflow: hidden;
+            -webkit-transition: var(--transition);
+            -o-transition: var(--transition);
+            transition: var(--transition);
+        }
+
+        .uiverse-theme-switch__moon {
+            -webkit-transform: translateX(100%);
+            -ms-transform: translateX(100%);
+            transform: translateX(100%);
+            width: 100%;
+            height: 100%;
+            background-color: var(--moon-bg);
+            border-radius: inherit;
+            -webkit-box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
+            box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
+            -webkit-transition: var(--transition);
+            -o-transition: var(--transition);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .uiverse-theme-switch__spot {
+            position: absolute;
+            top: 0.75em;
+            left: 0.312em;
+            width: 0.75em;
+            height: 0.75em;
+            border-radius: var(--container-radius);
+            background-color: var(--spot-color);
+            -webkit-box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
+            box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
+        }
+
+        .uiverse-theme-switch__spot:nth-of-type(2) {
+            width: 0.375em;
+            height: 0.375em;
+            top: 0.937em;
+            left: 1.375em;
+        }
+
+        .uiverse-theme-switch__spot:nth-last-of-type(3) {
+            width: 0.25em;
+            height: 0.25em;
+            top: 0.312em;
+            left: 0.812em;
+        }
+
+        .uiverse-theme-switch__clouds {
+            width: 1.25em;
+            height: 1.25em;
+            background-color: var(--clouds-color);
+            border-radius: var(--container-radius);
+            position: absolute;
+            bottom: -0.625em;
+            left: 0.312em;
+            -webkit-box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 0.5em -0.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -0.062em var(--back-clouds-color), 2.937em 0.312em var(--clouds-color), 2em -0.312em var(--back-clouds-color), 3.625em -0.062em var(--clouds-color), 2.625em 0em var(--back-clouds-color), 4.5em -0.312em var(--clouds-color), 3.375em -0.437em var(--back-clouds-color), 4.625em -1.75em 0 0.437em var(--clouds-color), 4em -0.625em var(--back-clouds-color), 4.125em -2.125em 0 0.437em var(--back-clouds-color);
+            box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 0.5em -0.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -0.062em var(--back-clouds-color), 2.937em 0.312em var(--clouds-color), 2em -0.312em var(--back-clouds-color), 3.625em -0.062em var(--clouds-color), 2.625em 0em var(--back-clouds-color), 4.5em -0.312em var(--clouds-color), 3.375em -0.437em var(--back-clouds-color), 4.625em -1.75em 0 0.437em var(--clouds-color), 4em -0.625em var(--back-clouds-color), 4.125em -2.125em 0 0.437em var(--back-clouds-color);
+            -webkit-transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+            -o-transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+            transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+        }
+
+        .uiverse-theme-switch__stars-container {
+            position: absolute;
+            color: var(--stars-color);
+            top: -100%;
+            left: 0.312em;
+            width: 2.75em;
+            height: auto;
+            -webkit-transition: var(--transition);
+            -o-transition: var(--transition);
+            transition: var(--transition);
+        }
+
+        .uiverse-theme-switch__checkbox:checked + .uiverse-theme-switch__container {
+            background-color: var(--container-night-bg);
+        }
+
+        .uiverse-theme-switch__checkbox:checked + .uiverse-theme-switch__container .uiverse-theme-switch__circle-container {
+            left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter));
+        }
+
+        .uiverse-theme-switch__checkbox:checked + .uiverse-theme-switch__container .uiverse-theme-switch__circle-container:hover {
+            left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter) - 0.187em);
+        }
+
+        .uiverse-theme-switch__circle-container:hover {
+            left: calc(var(--circle-container-offset) + 0.187em);
+        }
+
+        .uiverse-theme-switch__checkbox:checked + .uiverse-theme-switch__container .uiverse-theme-switch__moon {
+            -webkit-transform: translate(0);
+            -ms-transform: translate(0);
+            transform: translate(0);
+        }
+
+        .uiverse-theme-switch__checkbox:checked + .uiverse-theme-switch__container .uiverse-theme-switch__clouds {
+            bottom: -4.062em;
+        }
+
+        .uiverse-theme-switch__checkbox:checked + .uiverse-theme-switch__container .uiverse-theme-switch__stars-container {
+            top: 50%;
+            -webkit-transform: translateY(-50%);
+            -ms-transform: translateY(-50%);
+            transform: translateY(-50%);
+        }
+
+        /* From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/smart-emu-83
+           MIT License, Copyright (c) vinodjangid07 (Vinod Jangid) */
+        .uiverse-reset-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgb(20, 20, 20);
+            border: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.164);
+            cursor: pointer;
+            transition-duration: .3s;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .uiverse-reset-svgIcon {
+            width: 12px;
+            transition-duration: .3s;
+        }
+
+        .uiverse-reset-svgIcon path {
+            fill: white;
+        }
+
+        .uiverse-reset-btn:hover {
+            width: 135px;
+            border-radius: 50px;
+            transition-duration: .3s;
+            background-color: rgb(255, 69, 69);
+            align-items: center;
+        }
+
+        .uiverse-reset-btn:hover .uiverse-reset-svgIcon {
+            width: 38px;
+            transition-duration: .3s;
+            transform: translateY(65%);
+        }
+
+        .uiverse-reset-btn::before {
+            position: absolute;
+            top: -20px;
+            content: "Réinitialiser";
+            color: white;
+            transition-duration: .3s;
+            font-size: 2px;
+            white-space: nowrap;
+        }
+
+        .uiverse-reset-btn:hover::before {
+            font-size: 12px;
+            opacity: 1;
+            transform: translateY(25px);
+            transition-duration: .3s;
+        }
+
+        /* From Uiverse.io by 00Kubi - https://uiverse.io/00Kubi/smooth-pug-7
+           MIT License, Copyright (c) 00Kubi (Kubi), 00Kubi (Kubi) */
+        .uiverse-mode-radio-inputs {
+            position: relative;
+            display: flex;
+            flex-wrap: nowrap;
+            border-radius: 0.75rem;
+            background: linear-gradient(145deg, #e6e6e6, #ffffff);
+            box-sizing: border-box;
+            box-shadow:
+                3px 3px 10px rgba(0, 0, 0, 0.2),
+                -2px -2px 8px rgba(255, 255, 255, 0.25);
+            padding: 0.28rem;
+            font-size: 11px;
+            gap: 0.35rem;
+        }
+
+        .uiverse-mode-radio-inputs .uiverse-mode-radio {
+            flex: 1 1 auto;
+            text-align: center;
+            position: relative;
+            margin: 0;
+        }
+
+        .uiverse-mode-radio-inputs .uiverse-mode-radio input {
+            display: none;
+        }
+
+        .uiverse-mode-radio-inputs .uiverse-mode-radio .uiverse-mode-name {
+            display: flex;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            border-radius: 0.55rem;
+            border: none;
+            padding: 0.38rem 0.75rem;
+            color: #2d3748;
+            font-weight: 600;
+            font-family: inherit;
+            white-space: nowrap;
+            background: linear-gradient(145deg, #ffffff, #e6e6e6);
+            box-shadow:
+                2px 2px 5px rgba(0, 0, 0, 0.1),
+                -2px -2px 5px rgba(255, 255, 255, 0.7);
+            transition: all 0.2s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .uiverse-mode-radio-inputs .uiverse-mode-radio input:checked + .uiverse-mode-name {
+            background: linear-gradient(145deg, #3b82f6, #2563eb);
+            color: white;
+            font-weight: 700;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            box-shadow:
+                inset 2px 2px 5px rgba(0, 0, 0, 0.2),
+                inset -2px -2px 5px rgba(255, 255, 255, 0.1),
+                3px 3px 8px rgba(59, 130, 246, 0.35);
+            transform: translateY(1px);
+            animation: uiverse-mode-select 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: visible;
+        }
+
+        .uiverse-mode-radio-inputs .uiverse-mode-radio:hover .uiverse-mode-name {
+            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            transform: translateY(-1px);
+            box-shadow:
+                3px 3px 7px rgba(0, 0, 0, 0.12),
+                -3px -3px 7px rgba(255, 255, 255, 0.8);
+        }
+
+        .uiverse-mode-radio-inputs .uiverse-mode-radio:hover input:checked + .uiverse-mode-name {
+            background: linear-gradient(145deg, #3b82f6, #2563eb);
+            transform: translateY(1px);
+        }
+
+        .uiverse-mode-radio-inputs .uiverse-mode-radio .uiverse-mode-name::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                circle at var(--x, 50%) var(--y, 50%),
+                rgba(255, 255, 255, 0.5) 0%,
+                transparent 50%
+            );
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .uiverse-mode-radio-inputs .uiverse-mode-radio input:checked + .uiverse-mode-name::before {
+            animation: uiverse-mode-ripple 0.8s ease-out;
+        }
+
+        .uiverse-mode-radio-inputs .uiverse-mode-radio input:checked + .uiverse-mode-name::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            pointer-events: none;
+            background: linear-gradient(
+                45deg,
+                rgba(59, 130, 246, 0.5),
+                rgba(37, 99, 235, 0.5)
+            );
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: uiverse-mode-border-glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes uiverse-mode-select {
+            0% { transform: scale(0.95) translateY(2px); }
+            50% { transform: scale(1.04) translateY(-1px); }
+            100% { transform: scale(1) translateY(1px); }
+        }
+
+        @keyframes uiverse-mode-ripple {
+            0% { opacity: 1; transform: scale(0.2); }
+            50% { opacity: 0.5; }
+            100% { opacity: 0; transform: scale(2.2); }
+        }
+
+        @keyframes uiverse-mode-border-glow {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* From Uiverse.io by 00Kubi - https://uiverse.io/00Kubi/smooth-pug-7
+           MIT License, Copyright (c) 00Kubi (Kubi), 00Kubi (Kubi) */
+        .uiverse-macro-field-group {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border-radius: 0.75rem;
+            background: linear-gradient(145deg, #e6e6e6, #ffffff);
+            box-sizing: border-box;
+            box-shadow:
+                3px 3px 8px rgba(0, 0, 0, 0.12),
+                -3px -3px 8px rgba(255, 255, 255, 0.85);
+            padding: 0.35rem 0.45rem;
+            transition: all 0.25s ease;
+        }
+
+        .uiverse-macro-field-group label {
+            color: #475569;
+            font-weight: 700;
+            font-size: 10px;
+            margin-bottom: 3px;
+            padding-left: 2px;
+        }
+
+        .uiverse-macro-neumorphic-input {
+            width: 100%;
+            border-radius: 0.55rem;
+            border: none;
+            padding: 0.35rem 0.55rem;
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 11px;
+            font-family: inherit;
+            background: linear-gradient(145deg, #ffffff, #e6e6e6);
+            box-shadow:
+                2px 2px 5px rgba(0, 0, 0, 0.08),
+                -2px -2px 5px rgba(255, 255, 255, 0.75);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+        }
+
+        .uiverse-macro-neumorphic-input:hover {
+            background: linear-gradient(145deg, #f4f6f9, #ffffff);
+            transform: translateY(-1px);
+            box-shadow:
+                3px 3px 7px rgba(0, 0, 0, 0.12),
+                -3px -3px 7px rgba(255, 255, 255, 0.85);
+        }
+
+        .uiverse-macro-neumorphic-input:focus {
+            background: linear-gradient(145deg, #3b82f6, #2563eb);
+            color: #ffffff;
+            font-weight: 700;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            box-shadow:
+                inset 2px 2px 5px rgba(0, 0, 0, 0.22),
+                inset -2px -2px 5px rgba(255, 255, 255, 0.12),
+                0 0 10px rgba(59, 130, 246, 0.45);
+            transform: translateY(1px);
+        }
+
+        /* Adaptation du thème sombre lorsque le switch est activé */
+        body.dark-theme {
+            background-color: #000000;
+            color: #f1f5f9;
+        }
+        body.dark-theme #mainHeader {
+            background-color: #000000 !important;
+            border-bottom: 1px solid #1e293b;
+        }
+        body.dark-theme #headerLogo {
+            background-color: #0f172a;
+            color: #38bdf8;
+            border: 1px solid #1e293b;
+        }
+        body.dark-theme #modeBadge {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+        body.dark-theme #appSubTitle {
+            color: #94a3b8;
+        }
+        body.dark-theme .uiverse-mode-radio-inputs {
+            background: linear-gradient(145deg, #050505, #121212);
+            box-shadow:
+                3px 3px 10px rgba(0, 0, 0, 0.8),
+                -2px -2px 6px rgba(255, 255, 255, 0.05);
+        }
+        body.dark-theme .uiverse-mode-radio-inputs .uiverse-mode-radio .uiverse-mode-name {
+            background: linear-gradient(145deg, #141414, #080808);
+            color: #cbd5e1;
+            box-shadow:
+                2px 2px 5px rgba(0, 0, 0, 0.7),
+                -1px -1px 4px rgba(255, 255, 255, 0.04);
+        }
+        body.dark-theme .uiverse-mode-radio-inputs .uiverse-mode-radio:hover .uiverse-mode-name {
+            background: linear-gradient(145deg, #1e1e1e, #0f0f0f);
+            color: #ffffff;
+        }
+        body.dark-theme #dropzone,
+        body.dark-theme #settingsCard,
+        body.dark-theme #excelGridContainer,
+        body.dark-theme #pdfTextContainer {
+            background-color: #050505;
+            border-color: #1e293b;
+            color: #e2e8f0;
+        }
+        body.dark-theme #dropTitle,
+        body.dark-theme #settingsTitle,
+        body.dark-theme #currentFileName {
+            color: #f8fafc;
+        }
+        body.dark-theme #dropDescription,
+        body.dark-theme #modeFeatureText {
+            color: #94a3b8;
+        }
+        body.dark-theme #rowsBadge,
+        body.dark-theme #modeTagText,
+        body.dark-theme #modeInfoBox {
+            background-color: #0a0a0a;
+            border-color: #1e293b;
+            color: #cbd5e1;
+        }
+        body.dark-theme .uiverse-macro-field-group {
+            background: linear-gradient(145deg, #080808, #121212);
+            box-shadow:
+                3px 3px 8px rgba(0, 0, 0, 0.75),
+                -2px -2px 6px rgba(255, 255, 255, 0.03);
+        }
+        body.dark-theme .uiverse-macro-field-group label {
+            color: #94a3b8;
+        }
+        body.dark-theme .uiverse-macro-neumorphic-input {
+            background: linear-gradient(145deg, #121212, #050505);
+            color: #f8fafc;
+            box-shadow:
+                2px 2px 5px rgba(0, 0, 0, 0.7),
+                -2px -2px 5px rgba(255, 255, 255, 0.03);
+        }
+        body.dark-theme .uiverse-macro-neumorphic-input:focus {
+            background: linear-gradient(145deg, #3b82f6, #2563eb);
+            color: #ffffff;
+        }
+
+        /* From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/evil-chicken-13
+           MIT License, Copyright (c) vinodjangid07 (Vinod Jangid) */
+        .uiverse-documents-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: fit-content;
+            height: 34px;
+            border: none;
+            padding: 0px 12px;
+            border-radius: 6px;
+            background-color: rgb(49, 49, 83);
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+        .uiverse-documents-btn.uiverse-btn-v6 {
+            background-color: #065f46;
+        }
+        .uiverse-documents-btn.uiverse-btn-v6:hover {
+            background-color: #047857;
+        }
+        .uiverse-documents-btn.uiverse-btn-csv {
+            background-color: #1e3a8a;
+        }
+        .uiverse-documents-btn.uiverse-btn-csv:hover {
+            background-color: #1d4ed8;
+        }
+        .uiverse-folderContainer {
+            width: 28px;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .uiverse-fileBack {
+            z-index: 1;
+            width: 80%;
+            height: auto;
+        }
+        .uiverse-filePage {
+            width: 50%;
+            height: auto;
+            position: absolute;
+            z-index: 2;
+            transition: all 0.3s ease-out;
+        }
+        .uiverse-fileFront {
+            width: 85%;
+            height: auto;
+            position: absolute;
+            z-index: 3;
+            opacity: 0.95;
+            transform-origin: bottom;
+            transition: all 0.3s ease-out;
+        }
+        .uiverse-doc-text {
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            margin: 0;
+            white-space: nowrap;
+        }
+        .uiverse-documents-btn:hover .uiverse-filePage {
+            transform: translateY(-4px);
+        }
+        .uiverse-documents-btn:hover {
+            background-color: rgb(58, 58, 94);
+        }
+        .uiverse-documents-btn:active {
+            transform: scale(0.95);
+        }
+        .uiverse-documents-btn:hover .uiverse-fileFront {
+            transform: rotateX(30deg);
+        }
+
+        /* Uniformisation de la taille des boutons d'action à gauche dans la barre d'outils */
+        .toolbar-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 34px;
+            padding: 0 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            gap: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        .toolbar-action-btn i {
+            font-size: 13px;
+        }
+
+        body.dark-theme #excelGridContainer > div:first-child,
+        body.dark-theme #excelGridContainer > div:nth-child(2),
+        body.dark-theme #excelGridContainer > div:last-child {
+            background-color: #000000;
+            border-color: #1e293b;
+            color: #cbd5e1;
+        }
+        body.dark-theme #excelGridContainer > div:nth-child(3) {
+            background-color: #000000;
+        }
+        body.dark-theme #cellAddressDisplay,
+        body.dark-theme #formulaInput {
+            background-color: #0a0a0a;
+            border-color: #1e293b;
+            color: #f1f5f9;
+        }
+        body.dark-theme .excel-table {
+            background-color: #050505;
+            color: #e2e8f0;
+        }
+        body.dark-theme .excel-table td,
+        body.dark-theme .excel-table th {
+            border-color: #1e293b;
+        }
+        body.dark-theme .excel-row-num,
+        body.dark-theme .excel-col-header {
+            background-color: #000000;
+            color: #94a3b8;
+            border-color: #1e293b !important;
+        }
+        body.dark-theme #sheetThead tr:nth-child(2),
+        body.dark-theme #sheetThead tr:nth-child(2) th {
+            background-color: #0a0a0a !important;
+            color: #f1f5f9 !important;
+        }
+        body.dark-theme #sheetTbody tr:hover {
+            background-color: #111827 !important;
+        }
+        body.dark-theme #sheetTbody td[data-col="13"],
+        body.dark-theme #sheetTbody td[data-col="15"] {
+            color: #f8fafc !important;
+        }
+        body.dark-theme #tabBtnMainSheet {
+            background-color: #0a0a0a;
+            color: #f8fafc;
+        }
+        body.dark-theme #tabBtnCodeASuivre,
+        body.dark-theme #tabBtnDuble {
+            background-color: #050505;
+            color: #94a3b8;
+        }
+        body.dark-theme::-webkit-scrollbar-track,
+        body.dark-theme *::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        body.dark-theme::-webkit-scrollbar-thumb,
+        body.dark-theme *::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border: 1px solid #000000;
+        }
+        body.dark-theme::-webkit-scrollbar-thumb:hover,
+        body.dark-theme *::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+    
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -119,8 +926,13 @@
             background-color: #f0fdf4 !important;
         }
     </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Segoe UI, Inter, Calibri, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Consolas, Fira Code, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.right-5{right:1.25rem}.top-0{top:0px}.top-5{top:1.25rem}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mr-1{margin-right:0.25rem}.mr-1\.5{margin-right:0.375rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2{height:0.5rem}.h-9{height:2.25rem}.max-h-\[380px\]{max-height:380px}.max-h-\[520px\]{max-height:520px}.min-h-screen{min-height:100vh}.min-h-\[380px\]{min-height:380px}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:0.5rem}.w-28{width:7rem}.w-32{width:8rem}.w-52{width:13rem}.w-9{width:2.25rem}.w-full{width:100%}.w-max{width:max-content}.max-w-7xl{max-width:80rem}.max-w-\[200px\]{max-width:200px}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-y-5{--tw-translate-y:-1.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.resize-y{resize:vertical}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-200 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240 / var(--tw-divide-opacity, 1))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-t{border-top-left-radius:0.25rem;border-top-right-radius:0.25rem}.border{border-width:1px}.border-0{border-width:0px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-200\/60{border-color:rgb(253 230 138 / 0.6)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253 / var(--tw-border-opacity, 1))}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229 / var(--tw-border-opacity, 1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105 / var(--tw-border-opacity, 1))}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94 / var(--tw-border-opacity, 1))}.border-sky-600{--tw-border-opacity:1;border-color:rgb(2 132 199 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-purple-300{--tw-border-opacity:1;border-color:rgb(216 180 254 / var(--tw-border-opacity, 1))}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255 / var(--tw-border-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-amber-200\/80{background-color:rgb(253 230 138 / 0.8)}.bg-amber-50\/60{background-color:rgb(255 251 235 / 0.6)}.bg-amber-50\/70{background-color:rgb(255 251 235 / 0.7)}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-black\/20{background-color:rgb(0 0 0 / 0.2)}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.bg-excel-green{--tw-bg-opacity:1;background-color:rgb(16 124 65 / var(--tw-bg-opacity, 1))}.bg-purple-700{--tw-bg-opacity:1;background-color:rgb(126 34 206 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-700{--tw-bg-opacity:1;background-color:rgb(3 105 161 / var(--tw-bg-opacity, 1))}.bg-sky-900{--tw-bg-opacity:1;background-color:rgb(12 74 110 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-sky-800{--tw-bg-opacity:1;background-color:rgb(7 89 133 / var(--tw-bg-opacity, 1))}.bg-sky-950{--tw-bg-opacity:1;background-color:rgb(8 47 73 / var(--tw-bg-opacity, 1))}.bg-emerald-900{--tw-bg-opacity:1;background-color:rgb(6 78 59 / var(--tw-bg-opacity, 1))}.bg-purple-50\/40{background-color:rgb(250 245 255 / 0.4)}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-2\.5{padding:0.625rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:Consolas, Fira Code, monospace}.font-sans{font-family:Segoe UI, Inter, Calibri, sans-serif}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[9px\]{font-size:9px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.font-extrabold{font-weight:800}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:0.025em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-excel-green{--tw-text-opacity:1;color:rgb(16 124 65 / var(--tw-text-opacity, 1))}.text-sky-100{--tw-text-opacity:1;color:rgb(224 242 254 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/80{color:rgb(255 255 255 / 0.8)}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-purple-900{--tw-text-opacity:1;color:rgb(88 28 135 / var(--tw-text-opacity, 1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-purple-950{--tw-text-opacity:1;color:rgb(59 7 100 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.opacity-0{opacity:0}.opacity-90{opacity:0.9}.opacity-100{opacity:1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-150{transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-excel-green:hover{--tw-border-opacity:1;border-color:rgb(16 124 65 / var(--tw-border-opacity, 1))}.hover\:bg-amber-100\/60:hover{background-color:rgb(254 243 199 / 0.6)}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-800:hover{--tw-bg-opacity:1;background-color:rgb(6 95 70 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-800:hover{--tw-bg-opacity:1;background-color:rgb(107 33 168 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-800:hover{--tw-bg-opacity:1;background-color:rgb(7 89 133 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-100\/60:hover{background-color:rgb(243 232 255 / 0.6)}.hover\:bg-sky-50\/40:hover{background-color:rgb(240 249 255 / 0.4)}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-amber-500:focus{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-purple-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(168 85 247 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style></head>
+</head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Écran de chargement au démarrage -->
+    <div id="app-loader">
+        <div class="loader"></div>
+    </div>
 
     <!-- Notification Toast -->
     <div id="toastNotification" class="fixed top-5 right-5 z-50 flex items-center gap-3 px-5 py-3 rounded-xl shadow-xl transition-all duration-300 opacity-0 transform -translate-y-5 bg-slate-900 text-white border border-slate-700 pointer-events-none">
@@ -205,25 +1017,56 @@
             </div>
 
             <div class="flex items-center gap-3">
-                <!-- Sélecteur de Mode DOM / SD / PDF -->
-                <div class="bg-black/20 p-1 rounded-lg flex items-center border border-white/20 gap-1">
-                    <button id="btnSelectDom" class="px-3 py-1 text-xs font-bold rounded transition-all bg-white text-emerald-800 shadow-xs flex items-center gap-1.5">
-                        <i class="fa-solid fa-house-chimney text-[11px]"></i>
-                        <span>VALIDATION DOM</span>
-                    </button>
-                    <button id="btnSelectSd" class="px-3 py-1 text-xs font-bold rounded transition-all text-white/80 hover:text-white flex items-center gap-1.5">
-                        <i class="fa-solid fa-location-dot text-[11px]"></i>
-                        <span>VALIDATION SD</span>
-                    </button>
-                    <button id="btnSelectPdf" class="px-3 py-1 text-xs font-bold rounded transition-all text-white/80 hover:text-white flex items-center gap-1.5">
-                        <i class="fa-solid fa-file-pdf text-[11px] text-amber-300"></i>
-                        <span>EXTRACTION PDF</span>
-                    </button>
+                <!-- From Uiverse.io by 00Kubi - https://uiverse.io/00Kubi/smooth-pug-7 -->
+                <div class="uiverse-mode-radio-inputs">
+                    <label class="uiverse-mode-radio">
+                        <input id="radioModeDom" name="appModeRadio" type="radio" value="DOM" />
+                        <span class="uiverse-mode-name">
+                            <i class="fa-solid fa-house-chimney text-[11px]"></i>
+                            <span>VALIDATION DOM</span>
+                        </span>
+                    </label>
+                    <label class="uiverse-mode-radio">
+                        <input id="radioModeSd" name="appModeRadio" type="radio" value="SD" checked />
+                        <span class="uiverse-mode-name">
+                            <i class="fa-solid fa-location-dot text-[11px]"></i>
+                            <span>VALIDATION SD</span>
+                        </span>
+                    </label>
+                    <label class="uiverse-mode-radio">
+                        <input id="radioModePdf" name="appModeRadio" type="radio" value="PDF" />
+                        <span class="uiverse-mode-name">
+                            <i class="fa-solid fa-file-pdf text-[11px]"></i>
+                            <span>EXTRACTION PDF</span>
+                        </span>
+                    </label>
                 </div>
 
-                <button id="resetAllBtn" title="Réinitialiser toutes les données" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white rounded border border-rose-500 transition shadow-xs">
-                    <i class="fa-solid fa-arrow-rotate-left text-[11px]"></i>
-                    <span>Réinitialiser</span>
+                <!-- From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82 -->
+                <label class="uiverse-theme-switch" title="Changer le thème (Jour / Nuit)">
+                    <input type="checkbox" id="darkModeToggleCheckbox" class="uiverse-theme-switch__checkbox">
+                    <div class="uiverse-theme-switch__container">
+                        <div class="uiverse-theme-switch__clouds"></div>
+                        <div class="uiverse-theme-switch__stars-container">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545ZM56.8313 24.0069C56.0551 24.8503 55.1114 25.2995 54 25.3545C55.1114 25.4095 56.0551 25.8587 56.8313 26.7112C57.6075 27.5546 57.9956 28.563 57.9956 29.7273C57.9956 28.9572 58.172 28.2513 58.5248 27.5913C58.8864 26.9312 59.3716 26.3995 59.9802 26.0053C60.5976 25.602 61.2679 25.3911 62 25.3545C60.8798 25.2903 59.9361 24.8503 59.1599 24.0069C58.3837 23.1635 57.9956 22.1642 57.9956 21C57.9956 22.1642 57.6075 23.1635 56.8313 24.0069ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545ZM136 36.3545C137.111 36.2995 138.055 35.8503 138.831 35.0069C139.607 34.1635 139.996 33.1642 139.996 32C139.996 33.1642 140.384 34.1635 141.16 35.0069C141.936 35.8503 142.88 36.2903 144 36.3545C143.268 36.3911 142.598 36.602 141.98 37.0053C141.372 37.3995 140.886 37.9312 140.525 38.5913C140.172 39.2513 139.996 39.9572 139.996 40.7273C139.996 39.563 139.607 38.5546 138.831 37.7112C138.055 36.8587 137.111 36.4095 136 36.3545ZM101.831 49.0069C101.055 49.8503 100.111 50.2995 99 50.3545C100.111 50.4095 101.055 50.8587 101.831 51.7112C102.607 52.5546 102.996 53.563 102.996 54.7273C102.996 53.9572 103.172 53.2513 103.525 52.5913C103.886 51.9312 104.372 51.3995 104.98 51.0053C105.598 50.602 106.268 50.3911 107 50.3545C105.88 50.2903 104.936 49.8503 104.16 49.0069C103.384 48.1635 102.996 47.1642 102.996 46C102.996 47.1642 102.607 48.1635 101.831 49.0069Z" fill="currentColor"></path>
+                            </svg>
+                        </div>
+                        <div class="uiverse-theme-switch__circle-container">
+                            <div class="uiverse-theme-switch__sun-moon-container">
+                                <div class="uiverse-theme-switch__moon">
+                                    <div class="uiverse-theme-switch__spot"></div>
+                                    <div class="uiverse-theme-switch__spot"></div>
+                                    <div class="uiverse-theme-switch__spot"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </label>
+
+                <!-- From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/smart-emu-83 -->
+                <button id="resetAllBtn" type="button" title="Réinitialiser toutes les données" class="uiverse-reset-btn">
+                    <svg viewBox="0 0 448 512" class="uiverse-reset-svgIcon"><path d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z"></path></svg>
                 </button>
             </div>
         </div>
@@ -235,18 +1078,47 @@
         <!-- Barre supérieure : Upload & Paramètres -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <!-- Zone Drag & Drop -->
-            <div id="dropzone" class="md:col-span-2 bg-white rounded-lg border-2 border-dashed border-slate-300 hover:border-excel-green p-4 flex items-center justify-between cursor-pointer transition-all shadow-xs group">
-                <input type="file" id="fileUploadInput" class="hidden" accept=".xlsx, .xls, .csv, .pdf">
-                <div class="flex items-center gap-3">
-                    <div id="dropIcon" class="w-12 h-12 rounded-lg bg-emerald-50 text-excel-green flex items-center justify-center text-2xl group-hover:scale-105 transition-transform shrink-0 border border-emerald-100">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                    </div>
+            <div id="dropzone" class="md:col-span-2 bg-white rounded-lg border-2 border-dashed border-slate-300 hover:border-excel-green p-4 flex flex-wrap items-center justify-between gap-3 transition-all shadow-xs group">
+                <div class="flex items-center gap-3 flex-wrap">
+                    <!-- From Uiverse.io by omar49511 - https://uiverse.io/omar49511/dangerous-newt-42 -->
+                    <button type="button" class="uiverse-container-btn-file">
+                        <svg
+                            fill="#fff"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 50 50"
+                        >
+                            <path
+                                d="M28.8125 .03125L.8125 5.34375C.339844
+                                5.433594 0 5.863281 0 6.34375L0 43.65625C0
+                                44.136719 .339844 44.566406 .8125 44.65625L28.8125
+                                49.96875C28.875 49.980469 28.9375 50 29 50C29.230469
+                                50 29.445313 49.929688 29.625 49.78125C29.855469 49.589844
+                                30 49.296875 30 49L30 1C30 .703125 29.855469 .410156 29.625
+                                .21875C29.394531 .0273438 29.105469 -.0234375 28.8125 .03125ZM32
+                                6L32 13L34 13L34 15L32 15L32 20L34 20L34 22L32 22L32 27L34 27L34
+                                29L32 29L32 35L34 35L34 37L32 37L32 44L47 44C48.101563 44 49
+                                43.101563 49 42L49 8C49 6.898438 48.101563 6 47 6ZM36 13L44
+                                13L44 15L36 15ZM6.6875 15.6875L11.8125 15.6875L14.5 21.28125C14.710938
+                                21.722656 14.898438 22.265625 15.0625 22.875L15.09375 22.875C15.199219
+                                22.511719 15.402344 21.941406 15.6875 21.21875L18.65625 15.6875L23.34375
+                                15.6875L17.75 24.9375L23.5 34.375L18.53125 34.375L15.28125
+                                28.28125C15.160156 28.054688 15.035156 27.636719 14.90625
+                                27.03125L14.875 27.03125C14.8125 27.316406 14.664063 27.761719
+                                14.4375 28.34375L11.1875 34.375L6.1875 34.375L12.15625 25.03125ZM36
+                                20L44 20L44 22L36 22ZM36 27L44 27L44 29L36 29ZM36 35L44 35L44 37L36 37Z"
+                            ></path>
+                        </svg>
+                        <span>Upload File</span>
+                        <input id="fileUploadInput" class="uiverse-file-input" name="text" type="file" accept=".xlsx, .xls, .csv, .pdf" />
+                    </button>
                     <div>
-                        <p id="dropTitle" class="text-xs font-bold text-slate-800">Glissez-déposez le fichier Excel ou PDF ici ou <span class="text-excel-green underline">parcourez</span></p>
+                        <p id="dropTitle" class="text-xs font-bold text-slate-800">Glissez-déposez le fichier Excel ou PDF ici</p>
                         <p id="dropDescription" class="text-[11px] text-slate-500">Mode actif : <strong>VALIDATION DOM</strong> (Formule NB.SI, sans découpage Col Y)</p>
                     </div>
                 </div>
-                <div class="text-right">
+                <div class="text-right ml-auto">
                     <span id="currentFileName" class="text-xs font-semibold text-slate-700 block truncate max-w-[200px]">9fb536ed8c144f8cf09e532c162e6204.xlsx</span>
                     <span id="rowsBadge" class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">21 lignes</span>
                 </div>
@@ -263,17 +1135,17 @@
                 
                 <!-- Champs Macro (DOM & SD) -->
                 <div id="macroInputsContainer" class="grid grid-cols-3 gap-2 text-[11px] mb-2.5">
-                    <div>
-                        <label class="text-slate-500 block">Ville (B)</label>
-                        <input type="text" id="valVille" value="Oran" class="w-full border border-slate-200 rounded px-1.5 py-1 text-slate-800 font-medium">
+                    <div class="uiverse-macro-field-group">
+                        <label for="valVille">Ville (B)</label>
+                        <input type="text" id="valVille" value="Oran" class="uiverse-macro-neumorphic-input">
                     </div>
-                    <div>
-                        <label class="text-slate-500 block">Produit (M)</label>
-                        <input type="text" id="valProduit" value="Produit Cosmétique" class="w-full border border-slate-200 rounded px-1.5 py-1 text-slate-800 font-medium">
+                    <div class="uiverse-macro-field-group">
+                        <label for="valProduit">Produit (M)</label>
+                        <input type="text" id="valProduit" value="Produit Cosmétique" class="uiverse-macro-neumorphic-input">
                     </div>
-                    <div>
-                        <label class="text-slate-500 block">Statut (O)</label>
-                        <input type="text" id="valStatut" value="Non" class="w-full border border-slate-200 rounded px-1.5 py-1 text-slate-800 font-medium">
+                    <div class="uiverse-macro-field-group">
+                        <label for="valStatut">Statut (O)</label>
+                        <input type="text" id="valStatut" value="Non" class="uiverse-macro-neumorphic-input">
                     </div>
                 </div>
 
@@ -300,39 +1172,127 @@
             
             <!-- Barre d'outils et de formule -->
             <div class="bg-slate-50 border-b border-slate-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                    <button id="copySelectedRangeBtn" class="flex items-center gap-1.5 px-3 py-1.5 bg-sky-700 hover:bg-sky-800 active:scale-95 text-white rounded text-xs font-bold shadow-xs transition">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="copySelectedRangeBtn" class="toolbar-action-btn bg-sky-700 hover:bg-sky-800 active:scale-95 text-white shadow-xs">
                         <i class="fa-regular fa-clone"></i>
                         <span id="copySelectedRangeText">Copier sélection (0)</span>
                     </button>
                     <!-- Bouton Collage Direct Presse-papiers dans Colonne C -->
-                    <button id="pasteClipboardColCBtn" title="Coller directement le contenu copié (presse-papiers) dans la colonne C" class="flex items-center gap-1.5 px-3.5 py-1.5 bg-purple-600 hover:bg-purple-700 active:scale-95 text-white rounded text-xs font-bold shadow-xs transition">
+                    <button id="pasteClipboardColCBtn" title="Coller directement le contenu copié (presse-papiers) dans la colonne C" class="toolbar-action-btn bg-purple-600 hover:bg-purple-700 active:scale-95 text-white shadow-xs">
                         <i class="fa-solid fa-paste"></i>
                         <span>Coller dans Col C</span>
                     </button>
-                    <button id="fillColCBtn" title="Ouvrir une boîte pour coller manuellement dans la colonne C" class="flex items-center gap-1.5 px-3 py-1.5 bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 rounded text-xs font-semibold shadow-xs transition">
+                    <button id="fillColCBtn" title="Ouvrir une boîte pour coller manuellement dans la colonne C" class="toolbar-action-btn bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 shadow-xs">
                         <i class="fa-solid fa-list-check"></i>
                         <span>Saisir Col C</span>
                     </button>
-                    <button id="copyBtn" class="flex items-center gap-1.5 px-4 py-1.5 bg-excel-green hover:bg-emerald-700 active:scale-95 text-white rounded text-xs font-bold shadow-xs transition">
+                    <button id="copyBtn" class="toolbar-action-btn bg-excel-green hover:bg-emerald-700 active:scale-95 text-white shadow-xs">
                         <i class="fa-solid fa-clipboard-check"></i>
                         <span>Tout copier (Ctrl + V)</span>
                     </button>
-                    <button id="downloadXlsxBtn" class="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded text-xs font-semibold transition">
-                        <i class="fa-solid fa-file-excel text-excel-green"></i>
-                        <span>Exporter .xlsx</span>
+                    <!-- From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/evil-chicken-13 -->
+                    <button id="downloadXlsxBtn" type="button" class="uiverse-documents-btn" title="Exporter vers fichier Excel (.xlsx)">
+                        <span class="uiverse-folderContainer">
+                            <svg class="uiverse-fileBack" width="146" height="113" viewBox="0 0 146 113" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 4C0 1.79086 1.79086 0 4 0H50.3802C51.8285 0 53.2056 0.627965 54.1553 1.72142L64.3303 13.4371C65.2799 14.5306 66.657 15.1585 68.1053 15.1585H141.509C143.718 15.1585 145.509 16.9494 145.509 19.1585V109C145.509 111.209 143.718 113 141.509 113H3.99999C1.79085 113 0 111.209 0 109V4Z" fill="url(#paint0_linear_xlsx_back)"></path>
+                                <defs>
+                                    <linearGradient id="paint0_linear_xlsx_back" x1="0" y1="0" x2="72.93" y2="95.4804" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#8F88C2"></stop>
+                                        <stop offset="1" stop-color="#5C52A2"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <svg class="uiverse-filePage" width="88" height="99" viewBox="0 0 88 99" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="88" height="99" fill="url(#paint0_linear_xlsx_page)"></rect>
+                                <defs>
+                                    <linearGradient id="paint0_linear_xlsx_page" x1="0" y1="0" x2="81" y2="160.5" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="white"></stop>
+                                        <stop offset="1" stop-color="#686868"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <svg class="uiverse-fileFront" width="160" height="79" viewBox="0 0 160 79" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0.29306 12.2478C0.133905 9.38186 2.41499 6.97059 5.28537 6.97059H30.419H58.1902C59.5751 6.97059 60.9288 6.55982 62.0802 5.79025L68.977 1.18034C70.1283 0.410771 71.482 0 72.8669 0H77H155.462C157.87 0 159.733 2.1129 159.43 4.50232L150.443 75.5023C150.19 77.5013 148.489 79 146.474 79H7.78403C5.66106 79 3.9079 77.3415 3.79019 75.2218L0.29306 12.2478Z" fill="url(#paint0_linear_xlsx_front)"></path>
+                                <defs>
+                                    <linearGradient id="paint0_linear_xlsx_front" x1="38.7619" y1="8.71323" x2="66.9106" y2="82.8317" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#C3BBFF"></stop>
+                                        <stop offset="1" stop-color="#51469A"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </span>
+                        <p class="uiverse-doc-text">Exporter .xlsx</p>
                     </button>
-                    <!-- Bouton Adaptatif : Exporter Modèle V6 (DOM ou SD) -->
-                    <button id="downloadModelV6Btn" title="Exporter sous le format d'importation Model V6" class="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded text-xs font-bold shadow-xs transition">
-                        <i class="fa-solid fa-file-export"></i>
-                        <span id="modelV6BtnLabel">Exporter Modèle V6</span>
+
+                    <!-- From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/evil-chicken-13 -->
+                    <button id="downloadModelV6Btn" type="button" title="Exporter sous le format d'importation Model V6" class="uiverse-documents-btn uiverse-btn-v6">
+                        <span class="uiverse-folderContainer">
+                            <svg class="uiverse-fileBack" width="146" height="113" viewBox="0 0 146 113" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 4C0 1.79086 1.79086 0 4 0H50.3802C51.8285 0 53.2056 0.627965 54.1553 1.72142L64.3303 13.4371C65.2799 14.5306 66.657 15.1585 68.1053 15.1585H141.509C143.718 15.1585 145.509 16.9494 145.509 19.1585V109C145.509 111.209 143.718 113 141.509 113H3.99999C1.79085 113 0 111.209 0 109V4Z" fill="url(#paint0_linear_v6_back)"></path>
+                                <defs>
+                                    <linearGradient id="paint0_linear_v6_back" x1="0" y1="0" x2="72.93" y2="95.4804" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#34D399"></stop>
+                                        <stop offset="1" stop-color="#059669"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <svg class="uiverse-filePage" width="88" height="99" viewBox="0 0 88 99" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="88" height="99" fill="url(#paint0_linear_v6_page)"></rect>
+                                <defs>
+                                    <linearGradient id="paint0_linear_v6_page" x1="0" y1="0" x2="81" y2="160.5" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="white"></stop>
+                                        <stop offset="1" stop-color="#686868"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <svg class="uiverse-fileFront" width="160" height="79" viewBox="0 0 160 79" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0.29306 12.2478C0.133905 9.38186 2.41499 6.97059 5.28537 6.97059H30.419H58.1902C59.5751 6.97059 60.9288 6.55982 62.0802 5.79025L68.977 1.18034C70.1283 0.410771 71.482 0 72.8669 0H77H155.462C157.87 0 159.733 2.1129 159.43 4.50232L150.443 75.5023C150.19 77.5013 148.489 79 146.474 79H7.78403C5.66106 79 3.9079 77.3415 3.79019 75.2218L0.29306 12.2478Z" fill="url(#paint0_linear_v6_front)"></path>
+                                <defs>
+                                    <linearGradient id="paint0_linear_v6_front" x1="38.7619" y1="8.71323" x2="66.9106" y2="82.8317" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#A7F3D0"></stop>
+                                        <stop offset="1" stop-color="#10B981"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </span>
+                        <p id="modelV6BtnLabel" class="uiverse-doc-text">Exporter Modèle V6</p>
                     </button>
-                    <button id="downloadCsvBtn" class="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded text-xs font-semibold transition">
-                        <i class="fa-solid fa-file-csv text-blue-600"></i>
-                        <span>CSV</span>
+
+                    <!-- From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/evil-chicken-13 -->
+                    <button id="downloadCsvBtn" type="button" class="uiverse-documents-btn uiverse-btn-csv" title="Exporter en format CSV">
+                        <span class="uiverse-folderContainer">
+                            <svg class="uiverse-fileBack" width="146" height="113" viewBox="0 0 146 113" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 4C0 1.79086 1.79086 0 4 0H50.3802C51.8285 0 53.2056 0.627965 54.1553 1.72142L64.3303 13.4371C65.2799 14.5306 66.657 15.1585 68.1053 15.1585H141.509C143.718 15.1585 145.509 16.9494 145.509 19.1585V109C145.509 111.209 143.718 113 141.509 113H3.99999C1.79085 113 0 111.209 0 109V4Z" fill="url(#paint0_linear_csv_back)"></path>
+                                <defs>
+                                    <linearGradient id="paint0_linear_csv_back" x1="0" y1="0" x2="72.93" y2="95.4804" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#60A5FA"></stop>
+                                        <stop offset="1" stop-color="#2563EB"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <svg class="uiverse-filePage" width="88" height="99" viewBox="0 0 88 99" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="88" height="99" fill="url(#paint0_linear_csv_page)"></rect>
+                                <defs>
+                                    <linearGradient id="paint0_linear_csv_page" x1="0" y1="0" x2="81" y2="160.5" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="white"></stop>
+                                        <stop offset="1" stop-color="#686868"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <svg class="uiverse-fileFront" width="160" height="79" viewBox="0 0 160 79" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0.29306 12.2478C0.133905 9.38186 2.41499 6.97059 5.28537 6.97059H30.419H58.1902C59.5751 6.97059 60.9288 6.55982 62.0802 5.79025L68.977 1.18034C70.1283 0.410771 71.482 0 72.8669 0H77H155.462C157.87 0 159.733 2.1129 159.43 4.50232L150.443 75.5023C150.19 77.5013 148.489 79 146.474 79H7.78403C5.66106 79 3.9079 77.3415 3.79019 75.2218L0.29306 12.2478Z" fill="url(#paint0_linear_csv_front)"></path>
+                                <defs>
+                                    <linearGradient id="paint0_linear_csv_front" x1="38.7619" y1="8.71323" x2="66.9106" y2="82.8317" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#BFDBFE"></stop>
+                                        <stop offset="1" stop-color="#3B82F6"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </span>
+                        <p class="uiverse-doc-text">CSV</p>
                     </button>
-                    <button id="resetToolbarBtn" title="Vider le tableau" class="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-rose-50 hover:text-rose-600 text-slate-600 rounded text-xs font-semibold transition">
-                        <i class="fa-solid fa-trash-can text-slate-400 group-hover:text-rose-600"></i>
+                    <button id="resetToolbarBtn" title="Vider le tableau" class="toolbar-action-btn bg-white border border-slate-300 hover:bg-rose-50 hover:text-rose-600 text-slate-600">
+                        <i class="fa-solid fa-trash-can text-slate-400"></i>
                         <span>Vider</span>
                     </button>
                 </div>
@@ -1441,9 +2401,9 @@
         // Basculer entre VALIDATION DOM, VALIDATION SD et EXTRACTION PDF
         function setAppMode(mode) {
             currentMode = mode;
-            const btnDom = document.getElementById('btnSelectDom');
-            const btnSd = document.getElementById('btnSelectSd');
-            const btnPdf = document.getElementById('btnSelectPdf');
+            const radioDom = document.getElementById('radioModeDom');
+            const radioSd = document.getElementById('radioModeSd');
+            const radioPdf = document.getElementById('radioModePdf');
             const appMainTitle = document.getElementById('appMainTitle');
             const appSubTitle = document.getElementById('appSubTitle');
             const modeBadge = document.getElementById('modeBadge');
@@ -1462,10 +2422,10 @@
             const excelGrid = document.getElementById('excelGridContainer');
             const pdfView = document.getElementById('pdfTextContainer');
 
-            // Réinitialiser les classes actives des boutons
-            btnDom.className = "px-3 py-1 text-xs font-bold rounded transition-all text-white/80 hover:text-white flex items-center gap-1.5";
-            btnSd.className = "px-3 py-1 text-xs font-bold rounded transition-all text-white/80 hover:text-white flex items-center gap-1.5";
-            btnPdf.className = "px-3 py-1 text-xs font-bold rounded transition-all text-white/80 hover:text-white flex items-center gap-1.5";
+            // Synchroniser l'état coché du composant radio
+            if (radioDom) radioDom.checked = (mode === 'DOM');
+            if (radioSd) radioSd.checked = (mode === 'SD');
+            if (radioPdf) radioPdf.checked = (mode === 'PDF');
 
             if (mode === 'PDF') {
                 if (excelGrid) excelGrid.classList.add('hidden');
@@ -1479,7 +2439,6 @@
             if (pdfInputs) pdfInputs.classList.add('hidden');
 
             if (mode === 'DOM') {
-                btnDom.className = "px-3 py-1 text-xs font-bold rounded transition-all bg-white text-emerald-800 shadow-xs flex items-center gap-1.5";
                 mainHeader.className = "bg-excel-green text-white shadow-md transition-colors duration-300";
                 if (headerLogo) headerLogo.className = "w-9 h-9 rounded bg-white text-excel-green flex items-center justify-center font-black text-xl shadow-xs transition-colors";
                 if (dropIcon) dropIcon.className = "w-12 h-12 rounded-lg bg-emerald-50 text-excel-green flex items-center justify-center text-2xl group-hover:scale-105 transition-transform shrink-0 border border-emerald-100";
@@ -1504,7 +2463,6 @@
                 if (formula) formula.value = "=ValidationAdomicile()";
 
             } else if (mode === 'SD') {
-                btnSd.className = "px-3 py-1 text-xs font-bold rounded transition-all bg-white text-sky-800 shadow-xs flex items-center gap-1.5";
                 mainHeader.className = "bg-sky-800 text-white shadow-md transition-colors duration-300";
                 if (headerLogo) headerLogo.className = "w-9 h-9 rounded bg-white text-sky-800 flex items-center justify-center font-black text-xl shadow-xs transition-colors";
                 if (dropIcon) dropIcon.className = "w-12 h-12 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform shrink-0 border border-sky-100";
@@ -1529,7 +2487,6 @@
                 if (formula) formula.value = "=ValidationPointRelais()";
 
             } else if (mode === 'PDF') {
-                btnPdf.className = "px-3 py-1 text-xs font-bold rounded transition-all bg-white text-amber-900 shadow-xs flex items-center gap-1.5";
                 mainHeader.className = "bg-amber-600 text-white shadow-md transition-colors duration-300";
                 if (headerLogo) headerLogo.className = "w-9 h-9 rounded bg-white text-amber-600 flex items-center justify-center font-black text-xl shadow-xs transition-colors";
                 if (dropIcon) dropIcon.className = "w-12 h-12 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform shrink-0 border border-amber-200";
@@ -2280,14 +3237,14 @@
         if (tabBtnMain) tabBtnMain.addEventListener('click', () => switchSpreadsheetTab('main'));
         if (tabBtnCode) tabBtnCode.addEventListener('click', () => switchSpreadsheetTab('codeASuivre'));
         if (tabBtnDuble) tabBtnDuble.addEventListener('click', () => switchSpreadsheetTab('duble'));
-
-        // Boutons de bascule de mode
-        const btnDom = document.getElementById('btnSelectDom');
-        const btnSd = document.getElementById('btnSelectSd');
-        const btnPdf = document.getElementById('btnSelectPdf');
-        if (btnDom) btnDom.addEventListener('click', () => setAppMode('DOM'));
-        if (btnSd) btnSd.addEventListener('click', () => setAppMode('SD'));
-        if (btnPdf) btnPdf.addEventListener('click', () => setAppMode('PDF'));
+        // Boutons de bascule de mode (Radio Inputs Uiverse.io)
+        document.querySelectorAll('input[name="appModeRadio"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    setAppMode(e.target.value);
+                }
+            });
+        });
 
         // Écouteurs d'événements Extraction PDF
         const copyPdfTableBtn = document.getElementById('copyPdfTableBtn');
@@ -2348,6 +3305,20 @@
         const resetBtn = document.getElementById('resetAllBtn');
         if (resetBtn) resetBtn.addEventListener('click', resetAll);
 
+        // Gestion du switch Jour/Nuit (Uiverse.io)
+        const darkModeToggle = document.getElementById('darkModeToggleCheckbox');
+        if (darkModeToggle) {
+            darkModeToggle.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    document.body.classList.add('dark-theme');
+                    showToast("Mode Nuit activé", "fa-moon text-indigo-400");
+                } else {
+                    document.body.classList.remove('dark-theme');
+                    showToast("Mode Jour activé", "fa-sun text-amber-400");
+                }
+            });
+        }
+
         const resetTbBtn = document.getElementById('resetToolbarBtn');
         if (resetTbBtn) resetTbBtn.addEventListener('click', resetAll);
 
@@ -2387,7 +3358,6 @@
                 }
             });
 
-            dropzone.addEventListener('click', () => fileInput.click());
             fileInput.addEventListener('change', (e) => {
                 if (e.target.files.length > 0) {
                     processFile(e.target.files[0]);
@@ -2398,6 +3368,15 @@
         window.onload = function() {
             setAppMode('SD'); // Par défaut sur VALIDATION SD
             resetAll();
+
+            // Masquer l'écran de chargement
+            setTimeout(() => {
+                const loader = document.getElementById('app-loader');
+                if (loader) {
+                    loader.classList.add('hidden');
+                    setTimeout(() => loader.remove(), 600);
+                }
+            }, 1800);
         };
     </script>
 
