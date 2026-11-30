@@ -984,7 +984,7 @@
               <th class="text-center font-bold">N° Bon</th>
               <th class="text-center font-bold">Référence</th>
               <th class="text-center font-bold">Produit</th>
-              <th class="text-center font-bold">Quantité</th>
+              <th class="text-center font-bold">Quantité (1)</th>
               <th class="text-center font-bold">Quantité (2)</th>
             </tr>
           </thead>
@@ -1805,54 +1805,102 @@
           const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
           totalPages += pdf.numPages;
 
+          let currentBon = file.name.replace(/\.pdf$/i, '');
+
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
             const page = await pdf.getPage(pageNum);
             const textContent = await page.getTextContent();
             const items = textContent.items || [];
 
-            // تجميع النصوص حسب الإحداثي العمودي Y لإعادة بناء الأسطر
+            // تجميع النصوص حسب الإحداثي العمودي Y لإعادة بناء الأسطر بدقة
             const lineMap = {};
             items.forEach(item => {
-              const y = Math.round(item.transform[5] / 4) * 4;
+              const str = String(item.str || '').trim();
+              if (!str) return;
+              const y = Math.round(item.transform[5] / 3) * 3;
               if (!lineMap[y]) lineMap[y] = [];
-              lineMap[y].push({ x: item.transform[4], str: item.str });
+              lineMap[y].push({ x: item.transform[4], str });
             });
 
             const sortedYs = Object.keys(lineMap).map(Number).sort((a, b) => b - a);
-            const lines = sortedYs.map(y =>
-              lineMap[y]
-                .sort((a, b) => a.x - b.x)
-                .map(i => i.str.trim())
-                .filter(Boolean)
+            const sortedRows = sortedYs.map(y => lineMap[y].sort((a, b) => a.x - b.x));
+            const lines = sortedRows.map(rowItems =>
+              rowItems
+                .map(i => i.str)
                 .join(' ')
+                .replace(/\s+/g, ' ')
+                .trim()
             );
 
-            let currentBon = file.name.replace(/\.pdf$/i, '');
+            // استخراج N° Bon من عبارة "Bons de transfert N° ..." بدقة
             const fullPageText = lines.join('\n');
-            const bonMatch = fullPageText.match(/(?:Bon\s*(?:de\s*transfert)?\s*N°?|N°\s*Bon|BT[-\s]?)\s*[:#]?\s*([A-Z0-9\-\/]{4,})/i);
+            const bonMatch = fullPageText.match(/Bons?\s+de\s+transfert\s*N[°o\s:.-]*([A-Z0-9\-\/]+)/i)
+              || fullPageText.match(/N[°o]\s*(?:Bon|BT)\s*[:.-]?\s*([A-Z0-9\-\/]+)/i);
             if (bonMatch && bonMatch[1]) {
               currentBon = bonMatch[1].trim();
             }
             detectedBons.add(currentBon);
 
-            lines.forEach(line => {
-              // مطابقة سطور المنتجات التي تحتوي على مرجع (Reference) وكمية
-              const rowMatch = line.match(/^([A-Z0-9\-]{4,18})\s+(.+?)\s+(\d+(?:[.,]\d+)?)(?:\s+(\d+(?:[.,]\d+)?))?$/i);
-              if (rowMatch) {
-                const ref = rowMatch[1].trim();
-                const prod = rowMatch[2].trim();
-                const qty1 = rowMatch[3].trim();
-                const qty2 = rowMatch[4] ? rowMatch[4].trim() : qty1;
-
-                if (!/^(ref|reference|code|total|page|date)/i.test(ref)) {
-                  pdfExtractedRecords.push({
-                    bon: currentBon,
-                    reference: ref,
-                    produit: prod,
-                    quantite: qty1,
-                    quantite2: qty2
-                  });
+            // تحديد إحداثيات X لأعمدة الكميات في الصفحة لمنع خلط أرقام اسم المنتج (مثل 50ml أو SPF 50) مع الكمية
+            let qty1MinX = null;
+            sortedRows.forEach(rowItems => {
+              const rowTxt = rowItems.map(i => i.str).join(' ');
+              if (/quantit[ée]|qt[ée]/i.test(rowTxt)) {
+                const qHeaders = rowItems.filter(i => /quantit[ée]|qt[ée]/i.test(i.str));
+                if (qHeaders.length > 0) {
+                  qty1MinX = Math.min(...qHeaders.map(h => h.x)) - 25;
                 }
+              }
+            });
+
+            sortedRows.forEach((rowItems, idx) => {
+              const line = lines[idx];
+              // استبعاد أسطر العناوين والمجاميع والتواريخ والمعلومات الإدارية
+              if (/^(ref|reference|référence|code|produit|designation|désignation|quantite|quantité|qte|qté|total|sous[\s-]?total|page|date|bon\s+de\s+transfert|bons\s+de\s+transfert|depot|dépôt|expediteur|expéditeur|destinataire|signature|cachet|observation|arvea)/i.test(line)) {
+                return;
+              }
+              if (/total\s*(général|general|quantité|quantite|qte|colis|articles)?/i.test(line)) {
+                return;
+              }
+
+              // التحقق من أن السطر يبدأ برمز مرجعي (Référence) مثل 10101 أو ARV-123
+              const firstToken = rowItems[0] ? rowItems[0].str.trim() : '';
+              if (!/^[A-Z0-9][A-Z0-9\-_\/]{2,19}$/i.test(firstToken) || /^\d{2}[\/\-]\d{2}[\/\-]\d{2,4}$/.test(firstToken)) {
+                return;
+              }
+
+              // فصل العناصر إلى: اسم المنتج (يسار عمود الكمية) وأعمدة الكميات المستقلة (يمين عمود الكمية)
+              const prodParts = [];
+              const qtyTokens = [];
+
+              for (let i = 1; i < rowItems.length; i++) {
+                const item = rowItems[i];
+                const token = item.str.trim();
+                const isStandaloneNumber = /^\d+(?:[.,]\d+)?$/.test(token);
+                const isInQtyZone = qty1MinX !== null ? item.x >= qty1MinX : (i >= rowItems.length - 2 && isStandaloneNumber);
+
+                if (isStandaloneNumber && isInQtyZone) {
+                  qtyTokens.push(token);
+                } else {
+                  // إذا لم نجد رأس عمود الكمية وكان الرقم في نهاية السطر تماماً
+                  if (qty1MinX === null && isStandaloneNumber && i >= rowItems.length - 2) {
+                    qtyTokens.push(token);
+                  } else {
+                    prodParts.push(token);
+                  }
+                }
+              }
+
+              const prod = prodParts.join(' ').replace(/\s+/g, ' ').trim();
+              if (/[a-zA-ZÀ-ÿ]{2,}/.test(prod) && qtyTokens.length >= 1) {
+                const qty1Value = qtyTokens[0] || '';
+                pdfExtractedRecords.push({
+                  bon: currentBon,
+                  reference: firstToken,
+                  produit: prod,
+                  quantite1: qty1Value,
+                  quantite2: qty1Value
+                });
               }
             });
           }
@@ -1864,14 +1912,14 @@
         if (bonBadge) bonBadge.textContent = Array.from(detectedBons).join(', ') || '-';
 
         renderPdfTable();
-        showToast(`${pdfExtractedRecords.length} lignes extraites depuis le PDF`);
+        showToast(`${pdfExtractedRecords.length} produits extraits depuis le PDF`);
       } catch (err) {
         console.error(err);
         showToast('Erreur lors de l’analyse du fichier PDF');
       }
     }
 
-    // عرض جدول نتائج PDF
+    // عرض جدول نتائج PDF (البيانات والكميات 1 و 2 فقط)
     function renderPdfTable() {
       const tbody = document.getElementById('pdfTableBody');
       const countBadge = document.getElementById('pdfCountBadge');
@@ -1895,8 +1943,8 @@
           <td class="font-semibold">${escapeHtml(item.bon)}</td>
           <td class="font-mono text-emerald-700 font-bold">${escapeHtml(item.reference)}</td>
           <td class="text-left">${escapeHtml(item.produit)}</td>
-          <td class="font-bold">${escapeHtml(item.quantite)}</td>
-          <td>${escapeHtml(item.quantite2)}</td>
+          <td class="font-bold">${escapeHtml(item.quantite1)}</td>
+          <td class="font-bold text-blue-700">${escapeHtml(item.quantite2)}</td>
         </tr>
       `).join('');
     }
@@ -1906,8 +1954,8 @@
         showToast('Aucune donnée PDF à copier');
         return;
       }
-      const header = ['N° Bon', 'Référence', 'Produit', 'Quantité', 'Quantité (2)'].join('\t');
-      const body = pdfExtractedRecords.map(r => [r.bon, r.reference, r.produit, r.quantite, r.quantite2].join('\t')).join('\n');
+      const header = ['N° Bon', 'Référence', 'Produit', 'Quantité (1)', 'Quantité (2)'].join('\t');
+      const body = pdfExtractedRecords.map(r => [r.bon, r.reference, r.produit, r.quantite1, r.quantite2].join('\t')).join('\n');
       fallbackCopyTextToClipboard(`${header}\n${body}`);
     }
 
@@ -1916,13 +1964,18 @@
         showToast('Aucune donnée PDF à exporter');
         return;
       }
+      const toNum = (v) => {
+        if (v === '' || v === null || v === undefined) return '';
+        const n = Number(String(v).replace(',', '.'));
+        return Number.isFinite(n) ? n : v;
+      };
       const aoa = [
-        ['N° Bon', 'Référence', 'Produit', 'Quantité', 'Quantité (2)'],
-        ...pdfExtractedRecords.map(r => [r.bon, r.reference, r.produit, Number(r.quantite) || r.quantite, Number(r.quantite2) || r.quantite2])
+        ['N° Bon', 'Référence', 'Produit', 'Quantité (1)', 'Quantité (2)'],
+        ...pdfExtractedRecords.map(r => [r.bon, r.reference, r.produit, toNum(r.quantite1), toNum(r.quantite2)])
       ];
       const wb = XLSX.utils.book_new();
       const ws = XLSX.utils.aoa_to_sheet(aoa);
-      ws['!cols'] = [{ wch: 18 }, { wch: 18 }, { wch: 36 }, { wch: 14 }, { wch: 14 }];
+      ws['!cols'] = [{ wch: 20 }, { wch: 18 }, { wch: 42 }, { wch: 15 }, { wch: 15 }];
       XLSX.utils.book_append_sheet(wb, ws, 'Extraction_PDF');
       XLSX.writeFile(wb, `Extraction_Bons_ARVEA_${new Date().toISOString().slice(0, 10)}.xlsx`);
       showToast('Fichier Excel PDF exporté');
