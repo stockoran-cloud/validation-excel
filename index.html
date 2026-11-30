@@ -803,37 +803,64 @@
 
           <!-- أزرار التصدير الثلاثة على اليمين -->
           <div class="flex flex-wrap items-center gap-2">
-            <!-- Exporter .xlsx -->
-            <button onclick="exportMultiSheetXlsx()" class="uiverse-documents-btn">
-              <span class="folderContainer">
-                <svg class="fileBack" viewBox="0 0 146 113" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M0 4C0 1.79086 1.79086 0 4 0H50.3802C51.8285 0 53.2056 0.627965 54.1553 1.72142L64.3303 13.4371C65.2799 14.5306 66.657 15.1585 68.1053 15.1585H141.509C143.718 15.1585 145.509 16.9494 145.509 19.1585V109C145.509 111.209 143.718 113 141.509 113H3.99999C1.79085 113 0 111.209 0 109V4Z" fill="#0d9488"></path>
-                </svg>
-                <svg class="filePage" viewBox="0 0 88 99" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="88" height="99" fill="#ffffff"></rect>
-                </svg>
-                <svg class="fileFront" viewBox="0 0 160 79" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M0.29306 12.2478C0.133905 9.38186 2.41499 6.97059 5.28537 6.97059H30.419H58.1902C59.5751 6.97059 60.9288 6.55982 62.0802 5.79025L68.977 1.18034C70.1283 0.410771 71.482 0 72.8669 0H77H155.462C157.87 0 159.733 2.1129 159.43 4.50232L150.443 75.5023C150.19 77.5013 148.489 79 146.474 79H7.78403C5.66106 79 3.9079 77.3415 3.79019 75.2218L0.29306 12.2478Z" fill="#2dd4bf"></path>
-                </svg>
-              </span>
-              <p class="text">Exporter .xlsx</p>
-            </button>
+            <!-- From Uiverse.io by ayman-ashine - https://uiverse.io/ayman-ashine/curvy-starfish-3 MIT License, Copyright (c) ayman-ashine (Ayman Ashine) -->
+            <!-- Exporter .xlsx مع شعار Excel الأخضر -->
+            <div onclick="exportMultiSheetXlsx()" class="group relative flex justify-center items-center text-zinc-700 text-xs font-bold z-30">
+              <div class="absolute pointer-events-none opacity-0 group-hover:opacity-100 group-hover:-translate-y-[135%] -translate-y-[260%] duration-500 group-hover:delay-300 skew-y-[20deg] group-hover:skew-y-0 shadow-md">
+                <div class="bg-emerald-50 border border-emerald-200 flex items-center gap-1.5 px-2.5 py-1.5 rounded-md whitespace-nowrap">
+                  <svg viewBox="0 0 24 24" height="16px" width="16px" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8L14 2ZM15.2 18L12 13.8L8.8 18H6.5L10.8 12.5L6.8 7.5H9.1L12 11.3L14.9 7.5H17.2L13.2 12.5L17.5 18H15.2ZM13 9V3.5L18.5 9H13Z" fill="#107C41"></path>
+                  </svg>
+                  <span class="text-[#107C41] font-extrabold tracking-wide">Excel .xlsx</span>
+                </div>
+                <div class="shadow-md bg-emerald-50 border-r border-b border-emerald-200 absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 rotate-45 p-1"></div>
+                <div class="rounded-md bg-white group-hover:opacity-0 group-hover:scale-[115%] group-hover:delay-500 duration-500 w-full h-full absolute top-0 left-0">
+                  <div class="border-b border-r border-white bg-white absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 rotate-45 p-1"></div>
+                </div>
+              </div>
 
-            <!-- Exporter Modèle V6 DOM / SD -->
-            <button id="btnExportModelV6" onclick="exportToModelV6()" class="uiverse-documents-btn">
-              <span class="folderContainer">
-                <svg class="fileBack" viewBox="0 0 146 113" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M0 4C0 1.79086 1.79086 0 4 0H50.3802C51.8285 0 53.2056 0.627965 54.1553 1.72142L64.3303 13.4371C65.2799 14.5306 66.657 15.1585 68.1053 15.1585H141.509C143.718 15.1585 145.509 16.9494 145.509 19.1585V109C145.509 111.209 143.718 113 141.509 113H3.99999C1.79085 113 0 111.209 0 109V4Z" fill="#059669"></path>
+              <button type="button" class="shadow-md flex items-center group-hover:gap-2 bg-gradient-to-br from-emerald-50 via-white to-emerald-100 border border-emerald-200 hover:border-emerald-400 px-3 h-[34px] rounded-full cursor-pointer duration-300">
+                <!-- شعار Excel الأخضر -->
+                <svg viewBox="0 0 32 32" height="20px" width="20px" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+                  <rect x="7" y="3" width="21" height="26" rx="3" fill="#21A366"></rect>
+                  <path d="M18 3H25C26.6569 3 28 4.34315 28 6V11H18V3Z" fill="#33C481"></path>
+                  <path d="M18 11H28V18H18V11Z" fill="#107C41"></path>
+                  <path d="M18 18H28V26C28 27.6569 26.6569 29 25 29H18V18Z" fill="#185C37"></path>
+                  <rect x="3" y="8" width="15" height="16" rx="2.5" fill="#107C41"></rect>
+                  <path d="M7.2 11.5L10.5 16L7 20.5H9.3L11.5 17.4L13.7 20.5H16L12.5 16L15.8 11.5H13.5L11.5 14.4L9.5 11.5H7.2Z" fill="#FFFFFF"></path>
                 </svg>
-                <svg class="filePage" viewBox="0 0 88 99" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="88" height="99" fill="#ffffff"></rect>
+                <span class="text-[0px] group-hover:text-xs text-[#107C41] font-bold whitespace-nowrap overflow-hidden duration-300">Exporter .xlsx</span>
+              </button>
+            </div>
+
+            <!-- From Uiverse.io by ayman-ashine - https://uiverse.io/ayman-ashine/curvy-starfish-3 MIT License, Copyright (c) ayman-ashine (Ayman Ashine) -->
+            <!-- Exporter Modèle V6 DOM / SD مع شعار Yalidine الرسمي باللون الأحمر -->
+            <div id="btnExportModelV6" onclick="exportToModelV6()" class="group relative flex justify-center items-center text-zinc-700 text-xs font-bold z-30">
+              <div class="absolute pointer-events-none opacity-0 group-hover:opacity-100 group-hover:-translate-y-[135%] -translate-y-[260%] duration-500 group-hover:delay-300 skew-y-[20deg] group-hover:skew-y-0 shadow-md">
+                <div class="bg-red-50 border border-red-200 flex items-center gap-1.5 px-2.5 py-1.5 rounded-md whitespace-nowrap">
+                  <img src="https://yalidine.app/app/assets/img/yalidine-logo-white.png" alt="Yalidine" class="h-4 w-auto object-contain" style="filter: brightness(0) saturate(100%) invert(14%) sepia(93%) saturate(6295%) hue-rotate(353deg) brightness(93%) contrast(106%);" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+                  <svg style="display:none;" viewBox="0 0 24 24" height="16px" width="16px" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 4L10.5 14V20H13.5V14L21 4H17.2L12 11.2L6.8 4H3Z" fill="#E30613"></path>
+                  </svg>
+                  <span class="text-[#E30613] font-extrabold tracking-wide">Yalidine V6</span>
+                </div>
+                <div class="shadow-md bg-red-50 border-r border-b border-red-200 absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 rotate-45 p-1"></div>
+                <div class="rounded-md bg-white group-hover:opacity-0 group-hover:scale-[115%] group-hover:delay-500 duration-500 w-full h-full absolute top-0 left-0">
+                  <div class="border-b border-r border-white bg-white absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 rotate-45 p-1"></div>
+                </div>
+              </div>
+
+              <button type="button" class="shadow-md flex items-center group-hover:gap-2 bg-gradient-to-br from-red-50 via-white to-red-100 border border-red-200 hover:border-red-400 px-3 h-[34px] rounded-full cursor-pointer duration-300">
+                <!-- شعار Yalidine الرسمي باللون الأحمر -->
+                <img src="https://yalidine.app/app/assets/img/yalidine-logo-white.png" alt="Yalidine" class="h-5 w-auto object-contain shrink-0" style="filter: brightness(0) saturate(100%) invert(14%) sepia(93%) saturate(6295%) hue-rotate(353deg) brightness(93%) contrast(106%);" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <svg style="display:none;" viewBox="0 0 32 32" height="20px" width="20px" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+                  <rect width="32" height="32" rx="8" fill="#E30613"></rect>
+                  <path d="M7.5 7.5L14.2 17.5V24.5H17.8V17.5L24.5 7.5H20.3L16 14.3L11.7 7.5H7.5Z" fill="#FFFFFF"></path>
+                  <circle cx="24.5" cy="23.5" r="2.2" fill="#FFFFFF"></circle>
                 </svg>
-                <svg class="fileFront" viewBox="0 0 160 79" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M0.29306 12.2478C0.133905 9.38186 2.41499 6.97059 5.28537 6.97059H30.419H58.1902C59.5751 6.97059 60.9288 6.55982 62.0802 5.79025L68.977 1.18034C70.1283 0.410771 71.482 0 72.8669 0H77H155.462C157.87 0 159.733 2.1129 159.43 4.50232L150.443 75.5023C150.19 77.5013 148.489 79 146.474 79H7.78403C5.66106 79 3.9079 77.3415 3.79019 75.2218L0.29306 12.2478Z" fill="#34d399"></path>
-                </svg>
-              </span>
-              <p class="text" id="btnExportModelV6Text">Exporter Modèle V6 DOM</p>
-            </button>
+                <span id="btnExportModelV6Text" class="text-[0px] group-hover:text-xs text-[#E30613] font-bold whitespace-nowrap overflow-hidden duration-300">Exporter Modèle V6 DOM</span>
+              </button>
+            </div>
 
             <!-- CSV -->
             <button onclick="exportActiveSheetCsv()" class="uiverse-documents-btn">
@@ -1140,6 +1167,17 @@
         .replace(/[^a-z0-9]/g, '');
     }
 
+    // تطبيق تقسيم بعرض ثابت (Largeur fixe) على العمود T في ملف SD لاستخراج الأرقام ولصقها في العمود K
+    function extractFixedWidthNumbersFromColT(value) {
+      const str = String(value || '').trim();
+      if (!str) return '';
+      // استخراج الأرقام قبل حرف T إن وجد أو استخراج الجزء الرقمي بعرض ثابت
+      const tIndex = str.toUpperCase().indexOf('T');
+      const segment = tIndex > 0 ? str.substring(0, tIndex) : str;
+      const digitsOnly = segment.replace(/\D/g, '');
+      return digitsOnly || segment.trim();
+    }
+
     // قراءة وتحليل ملف الإكسل أو CSV
     function processExcelFile(file) {
       const reader = new FileReader();
@@ -1200,10 +1238,9 @@
             const comptabiliseVal = getVal(colMap.comptabilise, 13);
             let netAPayerVal = getVal(colMap.netAPayer, 10);
 
-            // إذا كان Comptabilisé يساوي 1 يصبح Net à payer يساوي 0
-            if (comptabiliseVal === '1' || comptabiliseVal.toLowerCase() === 'oui' || comptabiliseVal.toLowerCase() === 'true') {
-              netAPayerVal = '0';
-            }
+            // قراءة العمود T (الفهرس 19 في ملف الإكسل المرفوع) وتطبيق Largeur fixe لأخذ الأرقام ولصقها في العمود K
+            const rawColTVal = row[19] !== undefined ? String(row[19]).trim() : '';
+            const extractedFromT = extractFixedWidthNumbersFromColT(rawColTVal);
 
             parsed.push({
               commande: getVal(colMap.commande, 0),
@@ -1216,7 +1253,8 @@
               adresse: getVal(colMap.adresse, 4),
               commune: getVal(colMap.commune, 5),
               wilaya: getVal(colMap.wilaya, 6),
-              categorie: getVal(colMap.categorie, 7),
+              rawColT: rawColTVal,
+              categorie: currentAppMode === 'SD' ? extractedFromT : '',
               facture: getVal(colMap.facture, 8),
               produit: getVal(colMap.produit, -1),
               netAPayer: netAPayerVal,
@@ -1244,38 +1282,46 @@
       const defaultProduit = (document.getElementById('macroProduit')?.value || 'Produit Cosmétique').trim();
       const defaultStatut = (document.getElementById('macroStatut')?.value || 'Non').trim();
 
-      const loginCounts = {};
-      const codeCounts = {};
+      // بناء مجموعة من جميع القيم الموجودة في العمود C (لتطبيق منطق =COUNTIF(C:C, D2)>0)
+      const colCValuesSet = new Set();
+      // حساب عدد مرات تكرار كل قيمة في العمود D (Login) لاستخراج المتشابهة فقط في تبويب duble
+      const colDCounts = {};
 
       rawImportedRows.forEach(item => {
-        const loginKey = (item.login || '').trim().toLowerCase();
         const codeKey = (item.codeASuivre || '').trim().toLowerCase();
-        if (loginKey) loginCounts[loginKey] = (loginCounts[loginKey] || 0) + 1;
-        if (codeKey) codeCounts[codeKey] = (codeCounts[codeKey] || 0) + 1;
+        if (codeKey) colCValuesSet.add(codeKey);
+
+        const loginKey = (item.login || '').trim().toLowerCase();
+        if (loginKey) {
+          colDCounts[loginKey] = (colDCounts[loginKey] || 0) + 1;
+        }
       });
 
-      mainSheetRows = rawImportedRows.map(item => {
+      mainSheetRows = rawImportedRows.map((item, idx) => {
         const loginKey = (item.login || '').trim().toLowerCase();
-        const codeKey = (item.codeASuivre || '').trim().toLowerCase();
-        const isDubleLogin = loginKey && loginCounts[loginKey] > 1;
-        const isDupCode = codeKey && codeCounts[codeKey] > 1;
+        // تطبيق منطق Excel: =COUNTIF(C:C, D2)>0
+        const isInColC = loginKey !== '' && colCValuesSet.has(loginKey);
+        // التحقق مما إذا كانت القيمة في العمود D متشابهة (مكررة أكثر من مرة في العمود D)
+        const isDuplicateInColD = loginKey !== '' && (colDCounts[loginKey] || 0) > 1;
 
-        let doublonLabel = '';
-        if (isDubleLogin && isDupCode) doublonLabel = 'Doublon C & D';
-        else if (isDubleLogin) doublonLabel = 'Doublon Login (D)';
-        else if (isDupCode) doublonLabel = 'Doublon Code (C)';
+        const extractedFromT = extractFixedWidthNumbersFromColT(item.rawColT);
+        const isComptabiliseOne = String(item.comptabilise || '').trim() === '1';
 
         return {
           ...item,
           ville: item.ville || defaultVille,
+          categorie: currentAppMode === 'SD' ? extractedFromT : '',
           produit: item.produit || defaultProduit,
+          netAPayer: isComptabiliseOne ? '0' : item.netAPayer,
           statut: item.statut || defaultStatut,
-          doublons: doublonLabel
+          doublons: isInColC ? 'VRAI' : 'FAUX',
+          _formulaE: `COUNTIF(C:C,D${idx + 2})>0`,
+          _isDuble: isDuplicateInColD
         };
       });
 
-      codeASuivreRows = mainSheetRows.filter(r => (r.codeASuivre || '').trim() !== '');
-      dubleRows = mainSheetRows.filter(r => r.doublons !== '');
+      codeASuivreRows = mainSheetRows.filter(r => r.doublons === 'VRAI');
+      dubleRows = mainSheetRows.filter(r => r._isDuble);
 
       updateStatsAndBadges();
       renderSpreadsheetTable();
@@ -1366,7 +1412,7 @@
       ];
 
       tbody.innerHTML = rows.map((row, rIdx) => {
-        const isDup = row.doublons !== '';
+        const isDup = row.doublons === 'VRAI';
         let tr = `<tr class="${isDup ? 'bg-amber-50/60' : ''}">`;
         tr += `<td class="excel-row-num">${rIdx + 2}</td>`;
 
@@ -1374,8 +1420,9 @@
           const val = escapeHtml(row[k] || '');
           if (cIdx === 2) {
             tr += `<td contenteditable="true" data-row="${rIdx}" onblur="updateCellCodeASuivre(${rIdx}, this.textContent)" onpaste="handleCellPaste(event, ${rIdx})" class="cell-editable font-mono font-semibold text-purple-700 bg-purple-50/40">${val}</td>`;
-          } else if (cIdx === 4 && val) {
-            tr += `<td class="font-bold text-rose-600">${val}</td>`;
+          } else if (cIdx === 4) {
+            const badgeClass = val === 'VRAI' ? 'font-bold text-emerald-600' : 'text-slate-400';
+            tr += `<td title="=COUNTIF(C:C,D${rIdx + 2})>0" class="${badgeClass}">${val}</td>`;
           } else {
             tr += `<td>${val}</td>`;
           }
@@ -1395,40 +1442,56 @@
 
     // تعديل خلية في العمود C مباشرة
     function updateCellCodeASuivre(rowIdx, newText) {
-      const targetRows = getActiveRows();
-      const targetItem = targetRows[rowIdx];
-      if (!targetItem) return;
-      const rawIdx = rawImportedRows.findIndex(r => r.commande === targetItem.commande && r.login === targetItem.login);
-      if (rawIdx !== -1) {
-        rawImportedRows[rawIdx].codeASuivre = String(newText || '').trim();
+      if (activeSheetTab !== 'main') return;
+      if (rawImportedRows[rowIdx]) {
+        rawImportedRows[rowIdx].codeASuivre = String(newText || '').trim();
         recalculateAll();
       }
     }
 
-    // لصق متعدد الأسطر مباشرة داخل خلية العمود C
+    // معالجة اللصق المباشر في خلايا العمود C
     function handleCellPaste(event, startRowIdx) {
-      const pasteData = (event.clipboardData || window.clipboardData).getData('text');
-      if (!pasteData || !pasteData.includes('\n')) return;
+      if (activeSheetTab !== 'main') return;
       event.preventDefault();
-      const lines = pasteData.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const text = (event.clipboardData || window.clipboardData).getData('text');
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       applyListToColumnC(lines, startRowIdx);
     }
 
-    // تطبيق قائمة أكواد على العمود C
+    // تطبيق قائمة أكواد على العمود C بالكامل مع إنشاء صفوف إضافية تلقائياً عند الحاجة
     function applyListToColumnC(lines, startIdx = 0) {
       if (!lines || lines.length === 0) return;
-      if (rawImportedRows.length === 0) {
-        showToast('Veuillez d’abord importer un fichier Excel');
-        return;
-      }
+
       lines.forEach((code, offset) => {
         const idx = startIdx + offset;
-        if (idx < rawImportedRows.length) {
-          rawImportedRows[idx].codeASuivre = code;
+        while (rawImportedRows.length <= idx) {
+          rawImportedRows.push({
+            commande: '',
+            ville: '',
+            codeASuivre: '',
+            login: '',
+            doublons: '',
+            nom: '',
+            tel: '',
+            adresse: '',
+            commune: '',
+            wilaya: '',
+            rawColT: '',
+            categorie: '',
+            facture: '',
+            produit: '',
+            netAPayer: '',
+            statut: '',
+            paye: '',
+            comptabilise: '',
+            modePaiement: ''
+          });
         }
+        rawImportedRows[idx].codeASuivre = code;
       });
+
       recalculateAll();
-      showToast(`${lines.length} codes appliqués dans la Colonne C`);
+      showToast(`${lines.length} codes collés en totalité dans la Colonne C`);
     }
 
     // فتح وإغلاق نافذة اللصق في العمود C
@@ -1449,29 +1512,37 @@
 
     function applyModalPasteToColC() {
       const textarea = document.getElementById('pasteTextarea');
-      const lines = (textarea?.value || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const rawText = textarea ? textarea.value : '';
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       applyListToColumnC(lines, 0);
       closePasteColCModal();
     }
 
-    // نسخ نص إلى الحافظة بطريقة متوافقة مع جميع المتصفحات
+    // دالة نسخ متوافقة مع بيئات iFrame
     function fallbackCopyTextToClipboard(text) {
-      const textArea = document.createElement('textarea');
-      textArea.value = text;
-      textArea.style.position = 'fixed';
-      textArea.style.left = '-9999px';
-      document.body.appendChild(textArea);
-      textArea.select();
       try {
-        document.execCommand('copy');
-        showToast('Copié dans le presse-papiers !');
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.top = '-9999px';
+        textArea.style.left = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        const successful = document.execCommand('copy');
+        document.body.removeChild(textArea);
+        if (successful) {
+          showToast('Copié dans le presse-papiers');
+        } else {
+          showToast('Impossible de copier automatiquement');
+        }
       } catch (err) {
-        showToast('Impossible de copier automatiquement');
+        console.error(err);
+        showToast('Erreur lors de la copie');
       }
-      document.body.removeChild(textArea);
     }
 
-    // نسخ الجدول النشط كاملاً
+    // نسخ الورقة النشطة إلى الحافظة
     function copyActiveSheetToClipboard() {
       const rows = getActiveRows();
       if (rows.length === 0) {
@@ -1486,12 +1557,12 @@
       ];
       const tsv = [
         COLUMN_HEADERS.join('\t'),
-        ...rows.map(r => keys.map(k => r[k] || '').join('\t'))
+        ...rows.map(r => keys.map(k => String(r[k] || '').replace(/\t|\r|\n/g, ' ')).join('\t'))
       ].join('\n');
       fallbackCopyTextToClipboard(tsv);
     }
 
-    // تصدير ملف Excel متعدد الأوراق (.xlsx)
+    // تصدير جميع أوراق العمل إلى ملف Excel متعدد التبويبات (.xlsx)
     function exportMultiSheetXlsx() {
       if (mainSheetRows.length === 0) {
         showToast('Aucune donnée à exporter');
@@ -1506,11 +1577,27 @@
       ];
 
       const buildSheet = (rows) => {
-        const aoa = [COLUMN_HEADERS, ...rows.map(r => keys.map(k => r[k] || ''))];
-        return XLSX.utils.aoa_to_sheet(aoa);
+        const aoa = [
+          COLUMN_HEADERS,
+          ...rows.map(r => keys.map(k => r[k] || ''))
+        ];
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        // وضع صيغة Excel الحقيقية =COUNTIF(C:C,D2)>0 في العمود E
+        for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+          const excelRowNum = rIdx + 2;
+          const cellRef = XLSX.utils.encode_cell({ r: rIdx + 1, c: 4 });
+          ws[cellRef] = {
+            t: 'b',
+            v: rows[rIdx].doublons === 'VRAI',
+            f: `COUNTIF(C:C,D${excelRowNum})>0`
+          };
+        }
+        ws['!cols'] = keys.map((_, idx) => ({ wch: idx === 7 ? 28 : 16 }));
+        return ws;
       };
 
-      XLSX.utils.book_append_sheet(wb, buildSheet(mainSheetRows), `VALIDATION ${currentAppMode}`);
+      const mainSheetName = currentAppMode === 'SD' ? 'VALIDATION SD' : 'VALIDATION DOM';
+      XLSX.utils.book_append_sheet(wb, buildSheet(mainSheetRows), mainSheetName);
       if (codeASuivreRows.length > 0) {
         XLSX.utils.book_append_sheet(wb, buildSheet(codeASuivreRows), 'code a suivre');
       }
@@ -1518,39 +1605,159 @@
         XLSX.utils.book_append_sheet(wb, buildSheet(dubleRows), 'duble');
       }
 
-      XLSX.writeFile(wb, `Validation_${currentAppMode}_ARVEA.xlsx`);
-      showToast('Fichier Excel exporté avec succès');
+      const fileName = `Export_${currentAppMode}_${new Date().toISOString().slice(0, 10)}.xlsx`;
+      XLSX.writeFile(wb, fileName);
+      showToast(`Fichier ${fileName} exporté`);
     }
 
-    // تصدير إلى نموذج V6 DOM / SD
+    // تصدير إلى نموذج V6 DOM / SD مطابق تماماً للصورتين (22 عموداً من A إلى V بنفس الألوان والنصوص)
     function exportToModelV6() {
-      if (mainSheetRows.length === 0) {
+      // تصفية الصفوف لأخذ فقط صفوف البيانات الحقيقية واستبعاد الصفوف الفارغة التي أُنشئت عند اللصق في العمود C
+      const validDataRows = mainSheetRows.filter(r =>
+        String(r.commande || '').trim() !== '' ||
+        String(r.login || '').trim() !== '' ||
+        String(r.nom || '').trim() !== '' ||
+        String(r.tel || '').trim() !== '' ||
+        String(r.facture || '').trim() !== ''
+      );
+
+      if (validDataRows.length === 0) {
         showToast('Aucune donnée à exporter');
         return;
       }
-      const v6Headers = ['nom', 'telephone', 'adresse', 'commune', 'wilaya', 'produit', 'prix', 'remarque', 'stop_desk'];
-      const isSD = currentAppMode === 'SD' ? 1 : 0;
 
-      const v6Rows = mainSheetRows.map(r => [
-        r.nom || '',
-        r.tel || '',
-        r.adresse || '',
-        r.commune || '',
-        r.wilaya || '',
-        r.produit || '',
-        r.netAPayer || '0',
-        r.commande || '',
-        isSD
-      ]);
+      const defaultWilayaDepart = (document.getElementById('macroVille')?.value || 'Oran').trim();
+
+      const headers = [
+        'Wilaya de départ',
+        'nom',
+        'prénom',
+        'téléphone\n(si plusieurs numéro, séparez les par une virgule)',
+        'adresse',
+        'commune (nom)',
+        'wilaya (nom)',
+        "STOP DESK\n(si oui mettez l'ID du stopdesk)",
+        'numero_commande',
+        'produit',
+        'prix',
+        'Assurer le colis ?\n(oui ou non)\nvoir condition dans le site',
+        'valeur déclarée\n(la valeur du contenu du colis)',
+        "longueur (en CM)\nfacultatif sauf\nsi surpoids\n(total de l'envoi multi-pièce)",
+        "largeur (en CM)\nfacultatif sauf\nsi surpoids\n(total de l'envoi multi-pièce)",
+        "hauteur (en CM)\nfacultatif sauf\nsi surpoids\n(total de l'envoi multi-pièce)",
+        "poids (en KG)\nfacultatif sauf\nsi surpoids\n(total de l'envoi multi-pièce)",
+        'livraison gratuite\n(si oui mettez OUI sinon laissez vide)',
+        'FAIRE UN ECHANGE?\n(si oui mettez OUI sinon laissez vide)',
+        'OBJET A RECUPERER',
+        'NOMBRE DE COLIS\n(de 1 à 100 ; vide = 1)',
+        'OUVERTURE AUTORISÉE ?\n(OUI ou NON obligatoire)'
+      ];
+
+      const v6Rows = validDataRows.map(r => {
+        const stopDeskId = currentAppMode === 'SD' ? (r.categorie || '') : '';
+        const toExcelNumber = (val) => {
+          const cleaned = String(val || '').trim().replace(/\s+/g, '').replace(',', '.');
+          if (cleaned === '') return '';
+          const num = Number(cleaned);
+          return Number.isFinite(num) ? num : val;
+        };
+
+        return [
+          r.ville || defaultWilayaDepart,   // A: Wilaya de départ
+          r.login || '',                     // B: nom ← عمود D
+          r.nom || '',                       // C: prénom ← عمود F
+          r.tel || '',                       // D: téléphone ← عمود G
+          r.adresse || '',                   // E: adresse ← عمود H
+          r.commune || '',                   // F: commune (nom)
+          r.wilaya || '',                    // G: wilaya (nom)
+          stopDeskId,                        // H: STOP DESK
+          r.facture || '',                   // I: numero_commande ← عمود L
+          r.produit || '',                   // J: produit
+          toExcelNumber(r.netAPayer),        // K: prix ← عمود N (Convertir en nombre)
+          r.statut || '',                    // L: Assurer le colis ? ← عمود O
+          toExcelNumber(r.paye),             // M: valeur déclarée ← عمود P (Convertir en nombre)
+          '',                                // N: longueur (en CM)
+          '',                                // O: largeur (en CM)
+          '',                                // P: hauteur (en CM)
+          '',                                // Q: poids (en KG)
+          'OUI',                             // R: livraison gratuite
+          '',                                // S: FAIRE UN ECHANGE?
+          '',                                // T: OBJET A RECUPERER
+          '',                                // U: NOMBRE DE COLIS
+          'NON'                              // V: OUVERTURE AUTORISÉE ?
+        ];
+      });
 
       const wb = XLSX.utils.book_new();
-      const ws = XLSX.utils.aoa_to_sheet([v6Headers, ...v6Rows]);
-      XLSX.utils.book_append_sheet(wb, ws, `Model_V6_${currentAppMode}`);
-      XLSX.writeFile(wb, `Modele_V6_${currentAppMode}.xlsx`);
-      showToast(`Modèle V6 ${currentAppMode} exporté`);
+      const ws = XLSX.utils.aoa_to_sheet([headers, ...v6Rows]);
+
+      // تطبيق الألوان والحدود على صف العناوين مطابقاً للصورتين المرفقتين
+      const thinBorder = {
+        top: { style: 'thin', color: { rgb: 'FFFFFF' } },
+        bottom: { style: 'thin', color: { rgb: 'FFFFFF' } },
+        left: { style: 'thin', color: { rgb: 'FFFFFF' } },
+        right: { style: 'thin', color: { rgb: 'FFFFFF' } }
+      };
+
+      for (let c = 0; c < headers.length; c++) {
+        const cellRef = XLSX.utils.encode_cell({ r: 0, c });
+        if (!ws[cellRef]) continue;
+
+        let fillRgb = 'FF5252'; // الأحمر (A-K و R-V)
+        if (c === 11 || c === 12) {
+          fillRgb = '00A2E8'; // الأزرق (L و M)
+        } else if (c >= 13 && c <= 16) {
+          fillRgb = '92D050'; // الأخضر (N-Q)
+        }
+
+        ws[cellRef].s = {
+          font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: 'FFFFFF' } },
+          fill: { fgColor: { rgb: fillRgb } },
+          alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+          border: thinBorder
+        };
+      }
+
+      // تنسيق خلايا البيانات
+      const dataBorder = {
+        top: { style: 'thin', color: { rgb: 'D1D5DB' } },
+        bottom: { style: 'thin', color: { rgb: 'D1D5DB' } },
+        left: { style: 'thin', color: { rgb: 'D1D5DB' } },
+        right: { style: 'thin', color: { rgb: 'D1D5DB' } }
+      };
+
+      for (let r = 1; r <= v6Rows.length; r++) {
+        for (let c = 0; c < headers.length; c++) {
+          const cellRef = XLSX.utils.encode_cell({ r, c });
+          if (!ws[cellRef]) continue;
+          const isNumericCol = (c === 10 || c === 12) && typeof ws[cellRef].v === 'number';
+          ws[cellRef].s = {
+            font: { name: 'Calibri', sz: 11, color: { rgb: '111827' } },
+            alignment: { horizontal: isNumericCol ? 'right' : 'left', vertical: 'center' },
+            border: dataBorder
+          };
+          if (isNumericCol) {
+            ws[cellRef].t = 'n';
+          }
+        }
+      }
+
+      ws['!rows'] = [{ hpt: 68 }];
+      ws['!cols'] = [
+        { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 24 }, { wch: 28 },
+        { wch: 20 }, { wch: 18 }, { wch: 20 }, { wch: 18 }, { wch: 22 },
+        { wch: 14 }, { wch: 22 }, { wch: 22 }, { wch: 24 }, { wch: 24 },
+        { wch: 24 }, { wch: 24 }, { wch: 22 }, { wch: 22 }, { wch: 20 },
+        { wch: 20 }, { wch: 22 }
+      ];
+
+      XLSX.utils.book_append_sheet(wb, ws, 'Feuil1');
+      const fileName = currentAppMode === 'SD' ? 'model_v6_sd.xlsx' : 'model_v6_dom.xlsx';
+      XLSX.writeFile(wb, fileName);
+      showToast(`Fichier ${fileName} exporté (${validDataRows.length} lignes)`);
     }
 
-    // تصدير الورقة النشطة إلى CSV
+    // تصدير الورقة النشطة بصيغة CSV
     function exportActiveSheetCsv() {
       const rows = getActiveRows();
       if (rows.length === 0) {
@@ -1563,33 +1770,37 @@
         'categorie', 'facture', 'produit', 'netAPayer', 'statut',
         'paye', 'comptabilise', 'modePaiement'
       ];
-      const csv = [
-        COLUMN_HEADERS.join(';'),
+      const csvLines = [
+        COLUMN_HEADERS.map(h => `"${String(h).replace(/"/g, '""')}"`).join(';'),
         ...rows.map(r => keys.map(k => `"${String(r[k] || '').replace(/"/g, '""')}"`).join(';'))
-      ].join('\n');
-
-      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      ];
+      const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = `Export_${currentAppMode}_${activeSheetTab}.csv`;
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast('Fichier CSV exporté');
     }
 
-    // ==========================================
-    // قسم استخراج ملفات PDF (Bons de transfert)
-    // ==========================================
+    // معالجة رفع وتحليل ملفات PDF (Bons de transfert ARVEA)
     async function handlePdfUpload(event) {
-      const files = Array.from(event.target?.files || []);
-      if (files.length === 0) return;
+      const files = event.target && event.target.files;
+      if (!files || files.length === 0) return;
+
+      if (!window.pdfjsLib) {
+        showToast('Bibliothèque PDF.js non chargée');
+        return;
+      }
 
       let totalPages = 0;
-      const detectedBons = new Set();
+      let detectedBons = new Set();
 
-      for (const file of files) {
-        try {
+      try {
+        for (const file of files) {
           const arrayBuffer = await file.arrayBuffer();
           const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
           totalPages += pdf.numPages;
@@ -1597,62 +1808,74 @@
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
             const page = await pdf.getPage(pageNum);
             const textContent = await page.getTextContent();
+            const items = textContent.items || [];
 
-            // تجميع العناصر حسب الإحداثي العمودي Y لتكوين أسطر دقيقة
-            const linesMap = {};
-            textContent.items.forEach(item => {
+            // تجميع النصوص حسب الإحداثي العمودي Y لإعادة بناء الأسطر
+            const lineMap = {};
+            items.forEach(item => {
               const y = Math.round(item.transform[5] / 4) * 4;
-              if (!linesMap[y]) linesMap[y] = [];
-              linesMap[y].push({ x: item.transform[4], text: item.str.trim() });
+              if (!lineMap[y]) lineMap[y] = [];
+              lineMap[y].push({ x: item.transform[4], str: item.str });
             });
 
-            const sortedYs = Object.keys(linesMap).map(Number).sort((a, b) => b - a);
-            let currentBon = '';
+            const sortedYs = Object.keys(lineMap).map(Number).sort((a, b) => b - a);
+            const lines = sortedYs.map(y =>
+              lineMap[y]
+                .sort((a, b) => a.x - b.x)
+                .map(i => i.str.trim())
+                .filter(Boolean)
+                .join(' ')
+            );
 
-            sortedYs.forEach(y => {
-              const lineItems = linesMap[y].sort((a, b) => a.x - b.x).filter(i => i.text !== '');
-              const fullLine = lineItems.map(i => i.text).join(' ');
+            let currentBon = file.name.replace(/\.pdf$/i, '');
+            const fullPageText = lines.join('\n');
+            const bonMatch = fullPageText.match(/(?:Bon\s*(?:de\s*transfert)?\s*N°?|N°\s*Bon|BT[-\s]?)\s*[:#]?\s*([A-Z0-9\-\/]{4,})/i);
+            if (bonMatch && bonMatch[1]) {
+              currentBon = bonMatch[1].trim();
+            }
+            detectedBons.add(currentBon);
 
-              // التقاط رقم وصل التحويل
-              const bonMatch = fullLine.match(/Bons?\s+de\s+transfert\s*N[°o]?\s*[:\-]?\s*(\d+)/i);
-              if (bonMatch) {
-                currentBon = bonMatch[1];
-                detectedBons.add(currentBon);
-              }
+            lines.forEach(line => {
+              // مطابقة سطور المنتجات التي تحتوي على مرجع (Reference) وكمية
+              const rowMatch = line.match(/^([A-Z0-9\-]{4,18})\s+(.+?)\s+(\d+(?:[.,]\d+)?)(?:\s+(\d+(?:[.,]\d+)?))?$/i);
+              if (rowMatch) {
+                const ref = rowMatch[1].trim();
+                const prod = rowMatch[2].trim();
+                const qty1 = rowMatch[3].trim();
+                const qty2 = rowMatch[4] ? rowMatch[4].trim() : qty1;
 
-              // استخراج صفوف الجدول (Référence | Produit | Quantité)
-              if (lineItems.length >= 3) {
-                const ref = lineItems[0].text;
-                const qty = lineItems[lineItems.length - 1].text;
-                const prod = lineItems.slice(1, -1).map(i => i.text).join(' ');
-
-                if (/^[A-Za-z0-9\-]+$/.test(ref) && /^\d+$/.test(qty) && ref.toLowerCase() !== 'référence') {
+                if (!/^(ref|reference|code|total|page|date)/i.test(ref)) {
                   pdfExtractedRecords.push({
-                    bon: currentBon || '-',
-                    ref,
+                    bon: currentBon,
+                    reference: ref,
                     produit: prod,
-                    qte: qty
+                    quantite: qty1,
+                    quantite2: qty2
                   });
                 }
               }
             });
           }
-        } catch (err) {
-          console.error(err);
-          showToast(`Erreur PDF: ${file.name}`);
         }
+
+        const pagesBadge = document.getElementById('pdfPagesBadge');
+        const bonBadge = document.getElementById('pdfBonNumberBadge');
+        if (pagesBadge) pagesBadge.textContent = totalPages;
+        if (bonBadge) bonBadge.textContent = Array.from(detectedBons).join(', ') || '-';
+
+        renderPdfTable();
+        showToast(`${pdfExtractedRecords.length} lignes extraites depuis le PDF`);
+      } catch (err) {
+        console.error(err);
+        showToast('Erreur lors de l’analyse du fichier PDF');
       }
-
-      document.getElementById('pdfCountBadge').textContent = pdfExtractedRecords.length;
-      document.getElementById('pdfBonNumberBadge').textContent = Array.from(detectedBons).join(', ') || '-';
-      document.getElementById('pdfPagesBadge').textContent = totalPages;
-
-      renderPdfTable();
-      showToast(`${pdfExtractedRecords.length} lignes extraites depuis le PDF`);
     }
 
+    // عرض جدول نتائج PDF
     function renderPdfTable() {
       const tbody = document.getElementById('pdfTableBody');
+      const countBadge = document.getElementById('pdfCountBadge');
+      if (countBadge) countBadge.textContent = pdfExtractedRecords.length;
       if (!tbody) return;
 
       if (pdfExtractedRecords.length === 0) {
@@ -1661,61 +1884,69 @@
             <td colspan="6" class="text-center py-12 text-slate-400 text-xs">
               Aucun fichier PDF importé. Cliquez sur <b>Importer Bon PDF</b> ci-dessus.
             </td>
-          </tr>`;
+          </tr>
+        `;
         return;
       }
 
-      tbody.innerHTML = pdfExtractedRecords.map((rec, idx) => `
+      tbody.innerHTML = pdfExtractedRecords.map((item, idx) => `
         <tr>
           <td class="excel-row-num">${idx + 1}</td>
-          <td class="font-bold">${escapeHtml(rec.bon)}</td>
-          <td class="font-bold">${escapeHtml(rec.ref)}</td>
-          <td class="font-semibold">${escapeHtml(rec.produit)}</td>
-          <td class="font-bold">${escapeHtml(rec.qte)}</td>
-          <td class="font-bold">${escapeHtml(rec.qte)}</td>
+          <td class="font-semibold">${escapeHtml(item.bon)}</td>
+          <td class="font-mono text-emerald-700 font-bold">${escapeHtml(item.reference)}</td>
+          <td class="text-left">${escapeHtml(item.produit)}</td>
+          <td class="font-bold">${escapeHtml(item.quantite)}</td>
+          <td>${escapeHtml(item.quantite2)}</td>
         </tr>
       `).join('');
     }
 
     function copyPdfTableToClipboard() {
       if (pdfExtractedRecords.length === 0) {
-        showToast('Aucune ligne PDF à copier');
+        showToast('Aucune donnée PDF à copier');
         return;
       }
-      const tsv = pdfExtractedRecords.map(r => `${r.bon}\t${r.ref}\t${r.produit}\t${r.qte}\t${r.qte}`).join('\n');
-      fallbackCopyTextToClipboard(tsv);
+      const header = ['N° Bon', 'Référence', 'Produit', 'Quantité', 'Quantité (2)'].join('\t');
+      const body = pdfExtractedRecords.map(r => [r.bon, r.reference, r.produit, r.quantite, r.quantite2].join('\t')).join('\n');
+      fallbackCopyTextToClipboard(`${header}\n${body}`);
     }
 
     function exportPdfExtractedExcel() {
       if (pdfExtractedRecords.length === 0) {
-        showToast('Aucune ligne PDF à exporter');
+        showToast('Aucune donnée PDF à exporter');
         return;
       }
-      const aoa = pdfExtractedRecords.map(r => [r.bon, r.ref, r.produit, Number(r.qte) || r.qte, Number(r.qte) || r.qte]);
+      const aoa = [
+        ['N° Bon', 'Référence', 'Produit', 'Quantité', 'Quantité (2)'],
+        ...pdfExtractedRecords.map(r => [r.bon, r.reference, r.produit, Number(r.quantite) || r.quantite, Number(r.quantite2) || r.quantite2])
+      ];
       const wb = XLSX.utils.book_new();
       const ws = XLSX.utils.aoa_to_sheet(aoa);
-      XLSX.utils.book_append_sheet(wb, ws, 'Extraction_Bon_Transfert');
-      XLSX.writeFile(wb, 'Bons_Transfert_ARVEA.xlsx');
-      showToast('Tableau PDF exporté vers Excel');
+      ws['!cols'] = [{ wch: 18 }, { wch: 18 }, { wch: 36 }, { wch: 14 }, { wch: 14 }];
+      XLSX.utils.book_append_sheet(wb, ws, 'Extraction_PDF');
+      XLSX.writeFile(wb, `Extraction_Bons_ARVEA_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      showToast('Fichier Excel PDF exporté');
     }
 
     function clearPdfExtraction() {
       pdfExtractedRecords = [];
-      document.getElementById('pdfCountBadge').textContent = '0';
-      document.getElementById('pdfBonNumberBadge').textContent = '-';
-      document.getElementById('pdfPagesBadge').textContent = '0';
+      const pdfInput = document.getElementById('pdfUploadInput');
+      if (pdfInput) pdfInput.value = '';
+      const pagesBadge = document.getElementById('pdfPagesBadge');
+      const bonBadge = document.getElementById('pdfBonNumberBadge');
+      if (pagesBadge) pagesBadge.textContent = '0';
+      if (bonBadge) bonBadge.textContent = '-';
       renderPdfTable();
-      showToast('Tableau PDF vidé');
+      showToast('Extraction PDF réinitialisée');
     }
 
-    // التهيئة الأولية عند فتح الصفحة
+    // تهيئة التطبيق عند التحميل
     window.addEventListener('DOMContentLoaded', () => {
       try {
-        if (localStorage.getItem('arvea_dark_theme') === '1') {
-          const toggle = document.getElementById('darkModeToggle');
-          if (toggle) toggle.checked = true;
-          toggleDarkTheme(true);
-        }
+        const savedDark = localStorage.getItem('arvea_dark_theme') === '1';
+        const toggle = document.getElementById('darkModeToggle');
+        if (toggle) toggle.checked = savedDark;
+        toggleDarkTheme(savedDark);
       } catch (e) {}
       renderSpreadsheetTable();
     });
