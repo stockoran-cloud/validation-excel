@@ -527,26 +527,26 @@
       background-color: #f5f3ff;
     }
 
-    /* تأثير انفتاح نافذة اللصق (Paste Modal Animation) */
-    #pasteModal {
+    /* تأثير انفتاح نافذة اللصق وسجل الملفات (Modal Animation) */
+    #pasteModal, #historyModal {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       backdrop-filter: blur(0px);
       transition: opacity 0.25s ease, visibility 0.25s ease, backdrop-filter 0.25s ease;
     }
-    #pasteModal.modal-open {
+    #pasteModal.modal-open, #historyModal.modal-open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
       backdrop-filter: blur(4px);
     }
-    #pasteModal .paste-modal-dialog {
+    #pasteModal .paste-modal-dialog, #historyModal .history-modal-dialog {
       transform: scale(0.88) translateY(18px);
       opacity: 0;
       transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
     }
-    #pasteModal.modal-open .paste-modal-dialog {
+    #pasteModal.modal-open .paste-modal-dialog, #historyModal.modal-open .history-modal-dialog {
       transform: scale(1) translateY(0);
       opacity: 1;
     }
@@ -657,6 +657,226 @@
       color: #f8fafc !important;
       box-shadow: none !important;
     }
+
+    /* From Uiverse.io by xerith_8140 - https://uiverse.io/xerith_8140/stupid-panther-7 MIT License, Copyright (c) xerith_8140 (Xerith) */
+    .uiverse-notification-container {
+      --content-color: black;
+      --background-color: #f3f3f3;
+      --font-size-content: 0.85rem;
+      --icon-size: 1.25rem;
+
+      position: fixed;
+      bottom: 3.5rem;
+      right: 1.5rem;
+      z-index: 9999;
+      max-width: min(380px, 90vw);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6em;
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--content-color);
+      pointer-events: none;
+    }
+
+    .uiverse-notification-item {
+      pointer-events: auto;
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-direction: row;
+      gap: 1em;
+      overflow: hidden;
+      padding: 11px 15px;
+      border-radius: 8px;
+      box-shadow: rgba(15, 23, 42, 0.22) 0px 8px 24px;
+      background-color: var(--background-color);
+      transition: all 250ms ease;
+      font-weight: 600;
+      animation: uiverseNotifSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+      --grid-color: rgba(225, 225, 225, 0.7);
+      background-image: linear-gradient(
+          0deg,
+          transparent 23%,
+          var(--grid-color) 24%,
+          var(--grid-color) 25%,
+          transparent 26%,
+          transparent 73%,
+          var(--grid-color) 74%,
+          var(--grid-color) 75%,
+          transparent 76%,
+          transparent
+        ),
+        linear-gradient(
+          90deg,
+          transparent 23%,
+          var(--grid-color) 24%,
+          var(--grid-color) 25%,
+          transparent 26%,
+          transparent 73%,
+          var(--grid-color) 74%,
+          var(--grid-color) 75%,
+          transparent 76%,
+          transparent
+        );
+      background-size: 55px 55px;
+    }
+
+    @keyframes uiverseNotifSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(24px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    .uiverse-notification-item.notif-hiding {
+      opacity: 0;
+      transform: translateX(24px) scale(0.95);
+    }
+
+    .uiverse-notification-item svg {
+      transition: 250ms ease;
+    }
+
+    .uiverse-notification-item:hover {
+      transform: scale(1.01);
+    }
+
+    .uiverse-notification-item:active {
+      transform: scale(1.03);
+    }
+
+    .uiverse-notification-item .uiverse-notification-close:hover {
+      background-color: rgba(204, 204, 204, 0.45);
+    }
+
+    .uiverse-notification-item .uiverse-notification-close:hover svg {
+      color: rgb(0, 0, 0);
+    }
+
+    .uiverse-notification-item .uiverse-notification-close:active svg {
+      transform: scale(1.1);
+    }
+
+    .uiverse-notification-item .uiverse-notification-close {
+      padding: 2px;
+      border-radius: 5px;
+      transition: all 250ms;
+      cursor: pointer;
+    }
+
+    .uiverse-notification-container svg {
+      width: var(--icon-size);
+      height: var(--icon-size);
+      color: var(--content-color);
+      flex-shrink: 0;
+    }
+
+    .uiverse-notification-icon {
+      display: flex;
+      align-items: center;
+    }
+
+    .uiverse-notification-item.notif-success {
+      color: #047857;
+      background-color: #7dffbc;
+      --grid-color: rgba(16, 185, 129, 0.25);
+    }
+    .uiverse-notification-item.notif-success svg {
+      color: #047857;
+    }
+    .uiverse-notification-item.notif-success .uiverse-notification-progress-bar {
+      background-color: #047857;
+    }
+    .uiverse-notification-item.notif-success:hover {
+      background-color: #5bffaa;
+    }
+
+    .uiverse-notification-item.notif-info {
+      color: #1e3a8a;
+      background-color: #7eb8ff;
+      --grid-color: rgba(59, 131, 246, 0.25);
+    }
+    .uiverse-notification-item.notif-info svg {
+      color: #1e3a8a;
+    }
+    .uiverse-notification-item.notif-info .uiverse-notification-progress-bar {
+      background-color: #1e3a8a;
+    }
+    .uiverse-notification-item.notif-info:hover {
+      background-color: #5ba5ff;
+    }
+
+    .uiverse-notification-item.notif-warning {
+      color: #78350f;
+      background-color: #ffe57e;
+      --grid-color: rgba(245, 159, 11, 0.25);
+    }
+    .uiverse-notification-item.notif-warning svg {
+      color: #78350f;
+    }
+    .uiverse-notification-item.notif-warning .uiverse-notification-progress-bar {
+      background-color: #78350f;
+    }
+    .uiverse-notification-item.notif-warning:hover {
+      background-color: #ffde59;
+    }
+
+    .uiverse-notification-item.notif-error {
+      color: #7f1d1d;
+      background-color: #ff7e7e;
+      --grid-color: rgba(239, 68, 68, 0.25);
+    }
+    .uiverse-notification-item.notif-error svg {
+      color: #7f1d1d;
+    }
+    .uiverse-notification-item.notif-error .uiverse-notification-progress-bar {
+      background-color: #7f1d1d;
+    }
+    .uiverse-notification-item.notif-error:hover {
+      background-color: #ff5f5f;
+    }
+
+    .uiverse-notification-content {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 0.6em;
+    }
+
+    .uiverse-notification-text {
+      font-size: var(--font-size-content);
+      user-select: none;
+      line-height: 1.35;
+    }
+
+    .uiverse-notification-progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: var(--content-color);
+      width: 100%;
+      transform: translateX(0);
+      animation: uiverseProgressBar 3.5s linear forwards;
+    }
+
+    @keyframes uiverseProgressBar {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -700,28 +920,40 @@
       </label>
     </div>
 
-    <!-- زر الوضع الليلي وزر إعادة التعيين -->
+    <!-- زر الوضع الليلي التلقائي وزر السجل وزر إعادة التعيين -->
     <div class="flex items-center gap-3">
-      <label class="theme-switch" title="Mode Jour / Nuit">
-        <input type="checkbox" class="theme-switch__checkbox" id="darkModeToggle" onchange="toggleDarkTheme(this.checked)" />
-        <div class="theme-switch__container">
-          <div class="theme-switch__clouds"></div>
-          <div class="theme-switch__stars-container">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545Z" fill="currentColor"></path>
-            </svg>
-          </div>
-          <div class="theme-switch__circle-container">
-            <div class="theme-switch__sun-moon-container">
-              <div class="theme-switch__moon">
-                <div class="theme-switch__spot"></div>
-                <div class="theme-switch__spot"></div>
-                <div class="theme-switch__spot"></div>
+      <!-- زر سجل الملفات المعالجة (Historique) -->
+      <button type="button" onclick="openHistoryModal()" class="relative flex items-center gap-2 bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-100 px-3 py-1.5 rounded-full text-xs font-bold transition shadow-xs" title="Historique des fichiers exportés">
+        <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
+        <span class="hidden sm:inline">Historique</span>
+        <span id="historyCountBadge" class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+      </button>
+
+      <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700 px-2.5 py-1 rounded-full" title="Synchronisé avec le thème du système">
+        <button type="button" id="autoThemeBtn" onclick="resetThemeToSystem()" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white transition" title="Suivre le thème du système automatiquement">
+          Auto
+        </button>
+        <label class="theme-switch" title="Mode Jour / Nuit">
+          <input type="checkbox" class="theme-switch__checkbox" id="darkModeToggle" onchange="toggleDarkTheme(this.checked, true)" />
+          <div class="theme-switch__container">
+            <div class="theme-switch__clouds"></div>
+            <div class="theme-switch__stars-container">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545Z" fill="currentColor"></path>
+              </svg>
+            </div>
+            <div class="theme-switch__circle-container">
+              <div class="theme-switch__sun-moon-container">
+                <div class="theme-switch__moon">
+                  <div class="theme-switch__spot"></div>
+                  <div class="theme-switch__spot"></div>
+                  <div class="theme-switch__spot"></div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </label>
+        </label>
+      </div>
 
       <button id="resetAllBtn" onclick="resetAll()" class="uiverse-reset-btn" title="Réinitialiser tout">
         <svg viewBox="0 0 448 512" class="svgIcon">
@@ -799,6 +1031,11 @@
               <i class="fa-regular fa-copy"></i>
               <span>Tout copier</span>
             </button>
+            <button onclick="openQuickSearchBar()" class="toolbar-uniform-btn bg-sky-600 hover:bg-sky-700 text-white shadow-xs" title="Recherche rapide (Ctrl + F)">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>Rechercher</span>
+              <kbd class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-sky-800/70 border border-sky-400/30 font-mono">Ctrl+F</kbd>
+            </button>
           </div>
 
           <!-- أزرار التصدير الثلاثة على اليمين -->
@@ -829,7 +1066,7 @@
                   <rect x="3" y="8" width="15" height="16" rx="2.5" fill="#107C41"></rect>
                   <path d="M7.2 11.5L10.5 16L7 20.5H9.3L11.5 17.4L13.7 20.5H16L12.5 16L15.8 11.5H13.5L11.5 14.4L9.5 11.5H7.2Z" fill="#FFFFFF"></path>
                 </svg>
-                <span class="text-[0px] group-hover:text-xs text-[#107C41] font-bold whitespace-nowrap overflow-hidden duration-300">Exporter .xlsx</span>
+                <span class="text-[0px] group-hover:text-xs text-[#107C41] font-bold whitespace-nowrap overflow-hidden duration-300">Exporter .xlsx (Ctrl+S)</span>
               </button>
             </div>
 
@@ -876,6 +1113,27 @@
                 </svg>
               </span>
               <p class="text">CSV</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- شريط البحث السريع (Ctrl + F) -->
+        <div id="quickSearchBar" class="hidden bg-sky-50/95 dark:bg-slate-900 border-b border-sky-200 dark:border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-1 min-w-[240px]">
+            <i class="fa-solid fa-magnifying-glass text-sky-600 text-xs"></i>
+            <input
+              type="text"
+              id="quickSearchInput"
+              oninput="handleQuickSearchInput(this.value)"
+              placeholder="Rechercher par téléphone, code à suivre, nom, commande..."
+              class="w-full max-w-md bg-white dark:bg-slate-950 border border-sky-300 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            />
+            <span id="quickSearchResultCount" class="text-[11px] font-bold text-sky-700 dark:text-sky-400 whitespace-nowrap"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] text-slate-500 hidden sm:inline">Raccourcis: <b>Ctrl+F</b> Rechercher • <b>Ctrl+S</b> Exporter Excel • <b>Esc</b> Fermer</span>
+            <button type="button" onclick="closeQuickSearchBar()" class="px-2.5 py-1 rounded-lg bg-slate-200/80 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold">
+              Fermer (Esc)
             </button>
           </div>
         </div>
@@ -967,6 +1225,9 @@
         <div class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 font-bold">
           Lignes extraites: <span id="pdfCountBadge">0</span>
         </div>
+        <div class="px-3 py-1.5 rounded-lg bg-purple-50 text-purple-800 font-bold">
+          Dépôt départ: <span id="pdfDepotDepartBadge">-</span>
+        </div>
         <div class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-800 font-bold">
           N° Bon détecté: <span id="pdfBonNumberBadge">-</span>
         </div>
@@ -998,45 +1259,109 @@
         </table>
       </div>
     </div>
-
   </div>
 
-  <!-- نافذة اللصق السريع في العمود C -->
-  <div id="pasteModal" onclick="if(event.target === this) closePasteColCModal()" class="fixed inset-0 bg-slate-900/60 flex items-center justify-center z-50 p-4">
-    <div class="paste-modal-dialog bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 dark:border-slate-800">
-      <div class="bg-purple-700 text-white px-5 py-3.5 flex items-center justify-between">
-        <h3 class="font-bold text-sm flex items-center gap-2">
-          <i class="fa-solid fa-paste"></i> Coller la liste dans la Colonne C (Code à suivre)
+  <!-- نافذة اللصق في العمود C -->
+  <div id="pasteModal" class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4" onclick="if (event.target === this) closePasteColCModal()">
+    <div class="paste-modal-dialog bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl max-w-lg w-full p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h3 class="text-sm font-bold flex items-center gap-2 text-purple-700 dark:text-purple-400">
+          <i class="fa-solid fa-paste"></i>
+          <span>Coller la liste dans la Colonne C (Code à suivre)</span>
         </h3>
-        <button onclick="closePasteColCModal()" class="text-white/80 hover:text-white text-xl leading-none">&times;</button>
+        <button type="button" onclick="closePasteColCModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-lg leading-none">&times;</button>
       </div>
-      <div class="p-5">
-        <p class="text-xs text-slate-500 mb-3">
-          Appuyez sur <b>Ctrl + V</b> ci-dessous pour coller vos codes (sans limite de lignes).
-        </p>
-        <textarea id="pasteTextarea" rows="8" class="w-full border border-slate-300 dark:border-slate-700 dark:bg-black dark:text-white rounded-xl p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="DZ104017406&#10;DZ403424236&#10;..."></textarea>
-        <div class="mt-4 flex justify-end gap-2">
-          <button onclick="closePasteColCModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Annuler</button>
-          <button onclick="applyModalPasteToColC()" class="px-5 py-2 rounded-lg text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white shadow">
-            Appliquer à la Colonne C
-          </button>
-        </div>
+      <p class="text-xs text-slate-500">Collez vos codes de suivi (un par ligne). Des lignes supplémentaires seront ajoutées automatiquement si nécessaire.</p>
+      <textarea id="pasteTextarea" rows="8" placeholder="Exemple :&#10;yal-123456&#10;yal-789012&#10;..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closePasteColCModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">Annuler</button>
+        <button type="button" onclick="applyModalPasteToColC()" class="px-4 py-2 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white shadow">Appliquer dans Col C</button>
       </div>
     </div>
   </div>
 
-  <!-- إشعار عائم -->
-  <div id="toast" class="fixed bottom-14 right-6 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold opacity-0 pointer-events-none transition-opacity duration-300 z-50 border border-slate-700"></div>
+  <!-- نافذة سجل الملفات المعالجة (Historique des exports) -->
+  <div id="historyModal" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4" onclick="if (event.target === this) closeHistoryModal()">
+    <div class="history-modal-dialog bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl max-w-2xl w-full p-5 flex flex-col gap-4 max-h-[85vh]">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h3 class="text-sm font-bold flex items-center gap-2 text-amber-600 dark:text-amber-400">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Historique des fichiers exportés (10 derniers)</span>
+        </h3>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="clearExportHistory()" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 text-[11px] font-bold transition">
+            <i class="fa-solid fa-trash-can mr-1"></i>Vider
+          </button>
+          <button type="button" onclick="closeHistoryModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none px-1">&times;</button>
+        </div>
+      </div>
+      <p class="text-xs text-slate-500">Retrouvez ici une sauvegarde compacte des 10 derniers fichiers exportés pour les re-télécharger à tout moment.</p>
+      <div id="historyListContainer" class="flex-1 overflow-y-auto flex flex-col gap-2.5 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- حاوية الإشعارات العائمة -->
+  <ul id="toastContainer" class="uiverse-notification-container"></ul>
 
   <script>
-    // إخفاء شاشة التحميل بعد 5 ثوانٍ من فتح الصفحة
+    // إخفاء شاشة التحميل بسلاسة
     function hideAppLoader() {
       const loader = document.getElementById('app-loader');
       if (loader && !loader.classList.contains('hidden')) {
         loader.classList.add('hidden');
-        setTimeout(() => {
-          if (loader && loader.parentNode) loader.remove();
-        }, 550);
+      }
+    }
+
+    // تفعيل / إلغاء الوضع الليلي مع دعم المزامنة التلقائية مع النظام
+    const systemDarkMediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function updateAutoThemeBadge(isAuto) {
+      const btn = document.getElementById('autoThemeBtn');
+      if (!btn) return;
+      if (isAuto) {
+        btn.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white transition shadow-xs';
+      } else {
+        btn.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 hover:text-white transition';
+      }
+    }
+
+    function toggleDarkTheme(isDark, isManual = false) {
+      document.body.classList.toggle('dark-theme', !!isDark);
+      const toggle = document.getElementById('darkModeToggle');
+      if (toggle) toggle.checked = !!isDark;
+
+      try {
+        if (isManual) {
+          localStorage.setItem('arvea_theme_mode', isDark ? 'dark' : 'light');
+          updateAutoThemeBadge(false);
+        } else {
+          updateAutoThemeBadge(true);
+        }
+      } catch (e) {}
+    }
+
+    function resetThemeToSystem() {
+      try {
+        localStorage.removeItem('arvea_theme_mode');
+      } catch (e) {}
+      const systemPrefersDark = systemDarkMediaQuery ? systemDarkMediaQuery.matches : false;
+      toggleDarkTheme(systemPrefersDark, false);
+      showToast(`Thème automatique activé (${systemPrefersDark ? 'Mode Nuit' : 'Mode Jour'})`);
+    }
+
+    if (systemDarkMediaQuery) {
+      const handleSystemThemeChange = (e) => {
+        try {
+          const savedMode = localStorage.getItem('arvea_theme_mode');
+          if (!savedMode) {
+            toggleDarkTheme(e.matches, false);
+          }
+        } catch (err) {}
+      };
+      if (systemDarkMediaQuery.addEventListener) {
+        systemDarkMediaQuery.addEventListener('change', handleSystemThemeChange);
+      } else if (systemDarkMediaQuery.addListener) {
+        systemDarkMediaQuery.addListener(handleSystemThemeChange);
       }
     }
 
@@ -1055,6 +1380,7 @@
     let codeASuivreRows = [];
     let dubleRows = [];
     let pdfExtractedRecords = [];
+    let quickSearchQuery = '';
 
     const COLUMN_LETTERS = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R'];
     const COLUMN_HEADERS = [
@@ -1064,16 +1390,62 @@
       'Payé', 'Comptabilisé', 'Mode de paiement'
     ];
 
-    // إظهار إشعار عائم للمستخدم
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      if (!toast) return;
-      toast.textContent = message;
-      toast.classList.remove('opacity-0');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0');
-      }, 3000);
+    // إظهار إشعار مرن بتصميم Uiverse.io (xerith_8140/stupid-panther-7)
+    function showToast(message, type = 'auto') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      let resolvedType = type;
+      if (resolvedType === 'auto') {
+        const lower = String(message || '').toLowerCase();
+        if (lower.includes('erreur') || lower.includes('impossible') || lower.includes('non chargée')) {
+          resolvedType = 'error';
+        } else if (lower.includes('vide') || lower.includes('aucune') || lower.includes('réinitialis')) {
+          resolvedType = 'warning';
+        } else if (lower.includes('succès') || lower.includes('exporté') || lower.includes('collés') || lower.includes('copié') || lower.includes('extraits')) {
+          resolvedType = 'success';
+        } else {
+          resolvedType = 'info';
+        }
+      }
+
+      const icons = {
+        success: '<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.5 11.5 11 14l4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>',
+        info: '<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>',
+        warning: '<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 13V8m0 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>',
+        error: '<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 9-6 6m0-6 6 6m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>'
+      };
+
+      const item = document.createElement('li');
+      item.className = `uiverse-notification-item notif-${resolvedType}`;
+      item.innerHTML = `
+        <div class="uiverse-notification-content">
+          <div class="uiverse-notification-icon">
+            <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+              ${icons[resolvedType] || icons.info}
+            </svg>
+          </div>
+          <div class="uiverse-notification-text">${escapeHtml(message)}</div>
+        </div>
+        <div class="uiverse-notification-icon uiverse-notification-close" title="Fermer">
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"></path>
+          </svg>
+        </div>
+        <div class="uiverse-notification-progress-bar"></div>
+      `;
+
+      const closeBtn = item.querySelector('.uiverse-notification-close');
+      const removeNotif = () => {
+        if (item.classList.contains('notif-hiding')) return;
+        item.classList.add('notif-hiding');
+        setTimeout(() => item.remove(), 250);
+      };
+
+      if (closeBtn) closeBtn.addEventListener('click', removeNotif);
+
+      container.appendChild(item);
+      setTimeout(removeNotif, 3500);
     }
 
     // التبديل بين الأوضاع الثلاثة: DOM / SD / PDF
@@ -1109,14 +1481,6 @@
         renderSpreadsheetTable();
       }
       showToast(`Mode ${mode} activé`);
-    }
-
-    // تفعيل / إلغاء الوضع الليلي
-    function toggleDarkTheme(isDark) {
-      document.body.classList.toggle('dark-theme', !!isDark);
-      try {
-        localStorage.setItem('arvea_dark_theme', isDark ? '1' : '0');
-      } catch (e) {}
     }
 
     // إعادة تعيين جميع البيانات
@@ -1363,9 +1727,239 @@
     }
 
     function getActiveRows() {
-      if (activeSheetTab === 'codeASuivre') return codeASuivreRows;
-      if (activeSheetTab === 'duble') return dubleRows;
-      return mainSheetRows;
+      let baseRows = mainSheetRows;
+      if (activeSheetTab === 'codeASuivre') baseRows = codeASuivreRows;
+      else if (activeSheetTab === 'duble') baseRows = dubleRows;
+
+      const q = quickSearchQuery.trim().toLowerCase();
+      if (!q) return baseRows;
+
+      return baseRows.filter(r =>
+        String(r.tel || '').toLowerCase().includes(q) ||
+        String(r.codeASuivre || '').toLowerCase().includes(q) ||
+        String(r.login || '').toLowerCase().includes(q) ||
+        String(r.nom || '').toLowerCase().includes(q) ||
+        String(r.commande || '').toLowerCase().includes(q) ||
+        String(r.facture || '').toLowerCase().includes(q) ||
+        String(r.wilaya || '').toLowerCase().includes(q)
+      );
+    }
+
+    // التحكم في شريط البحث السريع (Ctrl + F)
+    function openQuickSearchBar() {
+      if (currentAppMode === 'PDF') {
+        setAppMode('DOM');
+      }
+      const bar = document.getElementById('quickSearchBar');
+      const input = document.getElementById('quickSearchInput');
+      if (bar) bar.classList.remove('hidden');
+      if (input) {
+        input.focus();
+        input.select();
+      }
+      updateQuickSearchCounter();
+    }
+
+    function closeQuickSearchBar() {
+      const bar = document.getElementById('quickSearchBar');
+      const input = document.getElementById('quickSearchInput');
+      quickSearchQuery = '';
+      if (input) input.value = '';
+      if (bar) bar.classList.add('hidden');
+      renderSpreadsheetTable();
+    }
+
+    function handleQuickSearchInput(val) {
+      quickSearchQuery = String(val || '');
+      updateQuickSearchCounter();
+      renderSpreadsheetTable();
+    }
+
+    function updateQuickSearchCounter() {
+      const badge = document.getElementById('quickSearchResultCount');
+      if (!badge) return;
+      if (!quickSearchQuery.trim()) {
+        badge.textContent = '';
+        return;
+      }
+      const matches = getActiveRows().length;
+      badge.textContent = `${matches} résultat(s)`;
+    }
+
+    // مستمع اختصارات لوحة المفاتيح (Ctrl+S و Ctrl+F و Esc)
+    document.addEventListener('keydown', (e) => {
+      const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+      const key = String(e.key || '').toLowerCase();
+
+      // Ctrl + S : تصدير ملف Excel فوراً
+      if (isCtrlOrCmd && key === 's') {
+        e.preventDefault();
+        if (currentAppMode === 'PDF') {
+          exportPdfExtractedExcel();
+        } else {
+          exportMultiSheetXlsx();
+        }
+        return;
+      }
+
+      // Ctrl + F : فتح شريط البحث السريع في الجدول
+      if (isCtrlOrCmd && key === 'f') {
+        e.preventDefault();
+        openQuickSearchBar();
+        return;
+      }
+
+      // Esc : إغلاق شريط البحث السريع أو نافذة اللصق
+      if (key === 'escape') {
+        const searchBar = document.getElementById('quickSearchBar');
+        if (searchBar && !searchBar.classList.contains('hidden')) {
+          closeQuickSearchBar();
+        }
+        closePasteColCModal();
+        closeHistoryModal();
+      }
+    });
+
+    // ==========================================
+    // سجل الملفات المعالجة (Historique - آخر 10 ملفات)
+    // ==========================================
+    const EXPORT_HISTORY_KEY = 'arvea_export_history_v1';
+    const MAX_HISTORY_ITEMS = 10;
+
+    function getExportHistory() {
+      try {
+        const raw = localStorage.getItem(EXPORT_HISTORY_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function updateHistoryBadge() {
+      const badge = document.getElementById('historyCountBadge');
+      if (badge) {
+        badge.textContent = getExportHistory().length;
+      }
+    }
+
+    function saveToExportHistory(entry) {
+      try {
+        const list = getExportHistory();
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const formattedDate = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+        const record = {
+          id: 'hist_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          timestamp: formattedDate,
+          fileName: entry.fileName,
+          exportType: entry.exportType, // 'XLSX_MULTI' | 'MODEL_V6' | 'PDF_EXCEL'
+          mode: entry.mode || currentAppMode,
+          count: entry.count || 0,
+          payload: entry.payload
+        };
+
+        list.unshift(record);
+        let trimmed = list.slice(0, MAX_HISTORY_ITEMS);
+
+        // محاولة الحفظ مع تقليص القائمة تلقائياً إذا امتلأت مساحة المتصفح
+        while (trimmed.length > 0) {
+          try {
+            localStorage.setItem(EXPORT_HISTORY_KEY, JSON.stringify(trimmed));
+            break;
+          } catch (quotaErr) {
+            trimmed.pop();
+          }
+        }
+        updateHistoryBadge();
+      } catch (e) {
+        console.warn('Impossible de sauvegarder dans l’historique:', e);
+      }
+    }
+
+    function openHistoryModal() {
+      renderHistoryList();
+      const modal = document.getElementById('historyModal');
+      if (modal) modal.classList.add('modal-open');
+    }
+
+    function closeHistoryModal() {
+      const modal = document.getElementById('historyModal');
+      if (modal) modal.classList.remove('modal-open');
+    }
+
+    function clearExportHistory() {
+      try {
+        localStorage.removeItem(EXPORT_HISTORY_KEY);
+      } catch (e) {}
+      updateHistoryBadge();
+      renderHistoryList();
+      showToast('Historique des exports vidé');
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById('historyListContainer');
+      if (!container) return;
+
+      const list = getExportHistory();
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 text-slate-400 text-xs border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
+            <i class="fa-solid fa-folder-open text-2xl mb-2 block opacity-50"></i>
+            Aucun fichier exporté dans l'historique pour le moment.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        let badgeColor = 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+        let typeLabel = 'Excel .xlsx';
+        if (item.exportType === 'MODEL_V6') {
+          badgeColor = 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300';
+          typeLabel = `Modèle V6 (${escapeHtml(item.mode)})`;
+        } else if (item.exportType === 'PDF_EXCEL') {
+          badgeColor = 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300';
+          typeLabel = 'Extraction PDF';
+        }
+
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 hover:border-amber-400 transition">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(item.fileName)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColor}">${typeLabel}</span>
+              </div>
+              <div class="flex items-center gap-3 text-[11px] text-slate-500">
+                <span><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(item.timestamp)}</span>
+                <span class="font-bold text-slate-700 dark:text-slate-300"><i class="fa-solid fa-box mr-1 text-amber-500"></i>${item.count} colis / lignes</span>
+              </div>
+            </div>
+            <button type="button" onclick="redownloadHistoryItem('${escapeHtml(item.id)}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition shrink-0">
+              <i class="fa-solid fa-download"></i>
+              <span>Télécharger</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function redownloadHistoryItem(id) {
+      const list = getExportHistory();
+      const entry = list.find(i => i.id === id);
+      if (!entry || !entry.payload) {
+        showToast('Fichier introuvable dans l’historique');
+        return;
+      }
+
+      if (entry.exportType === 'MODEL_V6') {
+        exportToModelV6(entry.payload.rows, entry.mode, entry.fileName, true);
+      } else if (entry.exportType === 'XLSX_MULTI') {
+        exportMultiSheetXlsx(entry.payload, entry.mode, entry.fileName, true);
+      } else if (entry.exportType === 'PDF_EXCEL') {
+        exportPdfExtractedExcel(entry.payload.records, entry.fileName, true);
+      }
     }
 
     // عرض الجدول الشبكي
@@ -1563,8 +2157,13 @@
     }
 
     // تصدير جميع أوراق العمل إلى ملف Excel متعدد التبويبات (.xlsx)
-    function exportMultiSheetXlsx() {
-      if (mainSheetRows.length === 0) {
+    function exportMultiSheetXlsx(overrideData = null, overrideMode = null, overrideFileName = null, skipHistory = false) {
+      const targetMain = overrideData ? (overrideData.main || []) : mainSheetRows;
+      const targetCode = overrideData ? (overrideData.codeASuivre || []) : codeASuivreRows;
+      const targetDuble = overrideData ? (overrideData.duble || []) : dubleRows;
+      const targetMode = overrideMode || currentAppMode;
+
+      if (targetMain.length === 0) {
         showToast('Aucune donnée à exporter');
         return;
       }
@@ -1596,24 +2195,42 @@
         return ws;
       };
 
-      const mainSheetName = currentAppMode === 'SD' ? 'VALIDATION SD' : 'VALIDATION DOM';
-      XLSX.utils.book_append_sheet(wb, buildSheet(mainSheetRows), mainSheetName);
-      if (codeASuivreRows.length > 0) {
-        XLSX.utils.book_append_sheet(wb, buildSheet(codeASuivreRows), 'code a suivre');
+      const mainSheetName = targetMode === 'SD' ? 'VALIDATION SD' : 'VALIDATION DOM';
+      XLSX.utils.book_append_sheet(wb, buildSheet(targetMain), mainSheetName);
+      if (targetCode.length > 0) {
+        XLSX.utils.book_append_sheet(wb, buildSheet(targetCode), 'code a suivre');
       }
-      if (dubleRows.length > 0) {
-        XLSX.utils.book_append_sheet(wb, buildSheet(dubleRows), 'duble');
+      if (targetDuble.length > 0) {
+        XLSX.utils.book_append_sheet(wb, buildSheet(targetDuble), 'duble');
       }
 
-      const fileName = `Export_${currentAppMode}_${new Date().toISOString().slice(0, 10)}.xlsx`;
+      const fileName = overrideFileName || `Export_${targetMode}_${new Date().toISOString().slice(0, 10)}.xlsx`;
       XLSX.writeFile(wb, fileName);
+
+      if (!skipHistory) {
+        saveToExportHistory({
+          fileName,
+          exportType: 'XLSX_MULTI',
+          mode: targetMode,
+          count: targetMain.length,
+          payload: {
+            main: targetMain,
+            codeASuivre: targetCode,
+            duble: targetDuble
+          }
+        });
+      }
+
       showToast(`Fichier ${fileName} exporté`);
     }
 
     // تصدير إلى نموذج V6 DOM / SD مطابق تماماً للصورتين (22 عموداً من A إلى V بنفس الألوان والنصوص)
-    function exportToModelV6() {
+    function exportToModelV6(overrideRows = null, overrideMode = null, overrideFileName = null, skipHistory = false) {
+      const sourceRows = overrideRows || mainSheetRows;
+      const targetMode = overrideMode || currentAppMode;
+
       // تصفية الصفوف لأخذ فقط صفوف البيانات الحقيقية واستبعاد الصفوف الفارغة التي أُنشئت عند اللصق في العمود C
-      const validDataRows = mainSheetRows.filter(r =>
+      const validDataRows = sourceRows.filter(r =>
         String(r.commande || '').trim() !== '' ||
         String(r.login || '').trim() !== '' ||
         String(r.nom || '').trim() !== '' ||
@@ -1654,7 +2271,7 @@
       ];
 
       const v6Rows = validDataRows.map(r => {
-        const stopDeskId = currentAppMode === 'SD' ? (r.categorie || '') : '';
+        const stopDeskId = targetMode === 'SD' ? (r.categorie || '') : '';
         const toExcelNumber = (val) => {
           const cleaned = String(val || '').trim().replace(/\s+/g, '').replace(',', '.');
           if (cleaned === '') return '';
@@ -1752,8 +2369,21 @@
       ];
 
       XLSX.utils.book_append_sheet(wb, ws, 'Feuil1');
-      const fileName = currentAppMode === 'SD' ? 'model_v6_sd.xlsx' : 'model_v6_dom.xlsx';
+      const fileName = overrideFileName || (targetMode === 'SD' ? 'model_v6_sd.xlsx' : 'model_v6_dom.xlsx');
       XLSX.writeFile(wb, fileName);
+
+      if (!skipHistory) {
+        saveToExportHistory({
+          fileName,
+          exportType: 'MODEL_V6',
+          mode: targetMode,
+          count: validDataRows.length,
+          payload: {
+            rows: validDataRows
+          }
+        });
+      }
+
       showToast(`Fichier ${fileName} exporté (${validDataRows.length} lignes)`);
     }
 
@@ -1798,6 +2428,7 @@
 
       let totalPages = 0;
       let detectedBons = new Set();
+      let detectedDepots = new Set();
 
       try {
         for (const file of files) {
@@ -1840,6 +2471,14 @@
               currentBon = bonMatch[1].trim();
             }
             detectedBons.add(currentBon);
+
+            // استخراج Dépôt départ من نص الصفحة بدقة
+            const depotMatch = fullPageText.match(/D[ée]p[ôo]t\s*(?:de\s*)?d[ée]part\s*[:\-]?\s*([^\n\r]+?)(?=\s+(?:D[ée]p[ôo]t\s*(?:d['’]arriv[ée]e|destination)|Destination|Date|N[°o])|$)/i)
+              || fullPageText.match(/D[ée]p[ôo]t\s*(?:de\s*)?d[ée]part\s*[:\-]?\s*([^\n\r]+)/i);
+            if (depotMatch && depotMatch[1]) {
+              const cleanedDepot = depotMatch[1].trim();
+              if (cleanedDepot) detectedDepots.add(cleanedDepot);
+            }
 
             // تحديد إحداثيات X لأعمدة الكميات في الصفحة لمنع خلط أرقام اسم المنتج (مثل 50ml أو SPF 50) مع الكمية
             let qty1MinX = null;
@@ -1908,8 +2547,10 @@
 
         const pagesBadge = document.getElementById('pdfPagesBadge');
         const bonBadge = document.getElementById('pdfBonNumberBadge');
+        const depotBadge = document.getElementById('pdfDepotDepartBadge');
         if (pagesBadge) pagesBadge.textContent = totalPages;
         if (bonBadge) bonBadge.textContent = Array.from(detectedBons).join(', ') || '-';
+        if (depotBadge) depotBadge.textContent = Array.from(detectedDepots).join(', ') || '-';
 
         renderPdfTable();
         showToast(`${pdfExtractedRecords.length} produits extraits depuis le PDF`);
@@ -1949,18 +2590,24 @@
       `).join('');
     }
 
+    // نسخ جدول PDF إلى الحافظة
     function copyPdfTableToClipboard() {
       if (pdfExtractedRecords.length === 0) {
         showToast('Aucune donnée PDF à copier');
         return;
       }
       const header = ['N° Bon', 'Référence', 'Produit', 'Quantité (1)', 'Quantité (2)'].join('\t');
-      const body = pdfExtractedRecords.map(r => [r.bon, r.reference, r.produit, r.quantite1, r.quantite2].join('\t')).join('\n');
-      fallbackCopyTextToClipboard(`${header}\n${body}`);
+      const rows = pdfExtractedRecords.map(r =>
+        [r.bon, r.reference, r.produit, r.quantite1, r.quantite2]
+          .map(v => String(v || '').replace(/\t|\r|\n/g, ' '))
+          .join('\t')
+      );
+      fallbackCopyTextToClipboard([header, ...rows].join('\n'));
     }
 
-    function exportPdfExtractedExcel() {
-      if (pdfExtractedRecords.length === 0) {
+    function exportPdfExtractedExcel(overrideRecords = null, overrideFileName = null, skipHistory = false) {
+      const targetRecords = overrideRecords || pdfExtractedRecords;
+      if (targetRecords.length === 0) {
         showToast('Aucune donnée PDF à exporter');
         return;
       }
@@ -1971,13 +2618,27 @@
       };
       const aoa = [
         ['N° Bon', 'Référence', 'Produit', 'Quantité (1)', 'Quantité (2)'],
-        ...pdfExtractedRecords.map(r => [r.bon, r.reference, r.produit, toNum(r.quantite1), toNum(r.quantite2)])
+        ...targetRecords.map(r => [r.bon, r.reference, r.produit, toNum(r.quantite1), toNum(r.quantite2)])
       ];
       const wb = XLSX.utils.book_new();
       const ws = XLSX.utils.aoa_to_sheet(aoa);
       ws['!cols'] = [{ wch: 20 }, { wch: 18 }, { wch: 42 }, { wch: 15 }, { wch: 15 }];
       XLSX.utils.book_append_sheet(wb, ws, 'Extraction_PDF');
-      XLSX.writeFile(wb, `Extraction_Bons_ARVEA_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      const fileName = overrideFileName || `Extraction_Bons_ARVEA_${new Date().toISOString().slice(0, 10)}.xlsx`;
+      XLSX.writeFile(wb, fileName);
+
+      if (!skipHistory) {
+        saveToExportHistory({
+          fileName,
+          exportType: 'PDF_EXCEL',
+          mode: 'PDF',
+          count: targetRecords.length,
+          payload: {
+            records: targetRecords
+          }
+        });
+      }
+
       showToast('Fichier Excel PDF exporté');
     }
 
@@ -1987,8 +2648,10 @@
       if (pdfInput) pdfInput.value = '';
       const pagesBadge = document.getElementById('pdfPagesBadge');
       const bonBadge = document.getElementById('pdfBonNumberBadge');
+      const depotBadge = document.getElementById('pdfDepotDepartBadge');
       if (pagesBadge) pagesBadge.textContent = '0';
       if (bonBadge) bonBadge.textContent = '-';
+      if (depotBadge) depotBadge.textContent = '-';
       renderPdfTable();
       showToast('Extraction PDF réinitialisée');
     }
@@ -1996,12 +2659,17 @@
     // تهيئة التطبيق عند التحميل
     window.addEventListener('DOMContentLoaded', () => {
       try {
-        const savedDark = localStorage.getItem('arvea_dark_theme') === '1';
-        const toggle = document.getElementById('darkModeToggle');
-        if (toggle) toggle.checked = savedDark;
-        toggleDarkTheme(savedDark);
+        const savedMode = localStorage.getItem('arvea_theme_mode');
+        if (savedMode === 'dark' || savedMode === 'light') {
+          toggleDarkTheme(savedMode === 'dark', true);
+        } else {
+          const systemPrefersDark = systemDarkMediaQuery ? systemDarkMediaQuery.matches : false;
+          toggleDarkTheme(systemPrefersDark, false);
+        }
       } catch (e) {}
+      updateHistoryBadge();
       renderSpreadsheetTable();
+      setTimeout(hideAppLoader, 350);
     });
   </script>
 </body>
