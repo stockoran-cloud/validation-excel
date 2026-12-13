@@ -2675,7 +2675,7 @@
           <tbody id="yalidinePreviewTableBody">
             <tr>
               <td colspan="11" class="text-center py-10 text-slate-400 text-xs">
-                Cliquez sur <b>Extraction des commandes</b> pour afficher les colis d'aujourd'hui ici.
+                Cliquez sur <b>Synchroniser API</b> pour afficher les colis d'aujourd'hui ici.
               </td>
             </tr>
           </tbody>
@@ -2840,56 +2840,56 @@
 
       <!-- منطقة عرض الورقة A4 المطابقة للنموذج الرسمي -->
       <div class="flex-1 overflow-y-auto bg-slate-200/90 dark:bg-slate-950 p-4 sm:p-8 flex justify-center">
-        <div id="dechargeA4Sheet" class="bg-white text-black shadow-2xl border border-slate-300 w-full max-w-[210mm] min-h-[275mm] p-[14mm_18mm] flex flex-col justify-between" style="font-family: 'Times New Roman', Times, serif;">
+        <div id="dechargeA4Sheet" class="shadow-2xl border border-slate-300 w-full max-w-[210mm] min-h-[275mm] p-[14mm_18mm] flex flex-col justify-between" style="font-family: 'Times New Roman', Times, serif; background-color: #ffffff !important; color: #000000 !important;">
           <div>
             <!-- الجدول العلوي الرسمي -->
-            <table class="w-full border-collapse border border-black text-black">
+            <table class="w-full border-collapse border border-black" style="background-color: #ffffff !important; color: #000000 !important;">
               <tr>
-                <td rowspan="3" class="border border-black w-[25%] text-center align-middle p-2">
-                  <img id="dechargePreviewLogoImg" alt="ARVEA" class="mx-auto h-9 w-auto object-contain" />
+                <td rowspan="3" class="border border-black w-[25%] text-center align-middle p-2" style="background-color: #ffffff !important;">
+                  <img id="dechargePreviewLogoImg" src="https://ween.tn/uploads/image/20386/20384/avatar/avatar.jpg" alt="ARVEA" style="height: 3.78cm; width: 3.78cm; object-fit: contain; background-color: #ffffff; display: block; margin: 0 auto;" />
                 </td>
-                <td rowspan="3" class="border border-black w-[42%] text-center align-middle font-bold text-[15pt]">
+                <td rowspan="3" class="border border-black w-[42%] text-center align-middle font-bold text-[15pt]" style="background-color: #ffffff !important; color: #000000 !important;">
                   Décharge
                 </td>
-                <td class="border border-black w-[33%] text-left align-middle px-2.5 py-1 text-[10.5pt]">
+                <td class="border border-black w-[33%] text-left align-middle px-2.5 py-1 text-[10.5pt]" style="background-color: #ffffff !important; color: #000000 !important;">
                   Référence : FOR-AGD-041
                 </td>
               </tr>
               <tr>
-                <td class="border border-black text-left align-middle px-2.5 py-1 text-[10.5pt]">
+                <td class="border border-black text-left align-middle px-2.5 py-1 text-[10.5pt]" style="background-color: #ffffff !important; color: #000000 !important;">
                   Version : 01
                 </td>
               </tr>
               <tr>
-                <td class="border border-black text-left align-middle px-2.5 py-1 text-[10.5pt]">
+                <td class="border border-black text-left align-middle px-2.5 py-1 text-[10.5pt]" style="background-color: #ffffff !important; color: #000000 !important;">
                   Date d’application :02/05/2023
                 </td>
               </tr>
             </table>
 
             <!-- المدينة والتاريخ -->
-            <p id="dechargePreviewTopDate" class="text-right font-bold text-[12pt] mt-24 mr-4 mb-16">
+            <p id="dechargePreviewTopDate" class="text-right font-bold text-[12pt] mt-24 mr-4 mb-16" style="color: #000000 !important;">
               Oran 10-12-2026
             </p>
 
             <!-- الفقرة الرسمية -->
-            <p id="dechargePreviewMainText" class="font-bold text-[12pt] leading-[1.85] mx-7 mb-20 text-left">
+            <p id="dechargePreviewMainText" class="font-bold text-[12pt] leading-[1.85] mx-7 mb-20 text-left" style="color: #000000 !important;">
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Je soussignée, Chauffeur de la YALIDINE reçu de la part de la SARL ARVEA INDUSTRI 0 colis en date du 10-12-2026
             </p>
 
             <!-- التوقيعات -->
-            <table class="w-full border-collapse mt-4">
+            <table class="w-full border-collapse mt-4" style="background-color: #ffffff !important; color: #000000 !important;">
               <tr>
-                <td class="w-[52%] pl-7 text-left font-bold text-[12pt]">YALIDINE</td>
-                <td class="w-[48%] text-left font-bold text-[12pt]">Sarl Arvea Industrie Algérie</td>
+                <td class="w-[52%] pl-7 text-left font-bold text-[12pt]" style="color: #000000 !important;">YALIDINE</td>
+                <td class="w-[48%] text-left font-bold text-[12pt]" style="color: #000000 !important;">Sarl Arvea Industrie Algérie</td>
               </tr>
             </table>
           </div>
 
           <!-- التذييل السفلي -->
-          <div class="text-center text-[10pt] text-black pt-10">
-            <p>« Le présent document est la propriété d'ARVEA et ne peut être reproduit sans son autorisation »</p>
-            <p>Page 1 sur 1</p>
+          <div class="text-center text-[10pt] pt-10" style="color: #000000 !important; background-color: #ffffff !important;">
+            <p style="color: #000000 !important;">« Le présent document est la propriété d'ARVEA et ne peut être reproduit sans son autorisation »</p>
+            <p style="color: #000000 !important;">Page 1 sur 1</p>
           </div>
         </div>
       </div>
@@ -5647,10 +5647,35 @@
       }
       win.document.write(`
         <!DOCTYPE html>
-        <html><head><title>Décharge Yalidine</title>
+        <html><head><title>Décharge Yalidine - FOR-AGD-041</title>
         <script src="https://cdn.tailwindcss.com"><\/script>
-        <style>@media print { body { margin: 0; } }</style>
-        </head><body class="bg-white p-6">${sheet.outerHTML}</body></html>
+        <style>
+          html, body {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          #dechargeA4Sheet {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            box-shadow: none !important;
+            border: none !important;
+            margin: 0 auto !important;
+          }
+          @media print {
+            @page { size: A4; margin: 10mm; }
+            html, body {
+              background-color: #ffffff !important;
+              color: #000000 !important;
+              margin: 0 !important;
+              padding: 0 !important;
+            }
+          }
+        </style>
+        </head><body style="background-color:#ffffff; color:#000000;">${sheet.outerHTML}</body></html>
       `);
       win.document.close();
       setTimeout(() => {
