@@ -1260,38 +1260,38 @@
 
           <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
             <span>Accéder à l'espace Transporteur</span>
-            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-          </div>
-        </button>
-
-        <!-- بطاقة Siège (E-Commerce) -->
-        <button type="button" onclick="selectWorkspaceCategory('SIEGE')" class="space-choice-card card-siege group flex flex-col justify-between gap-5">
+        <!-- بطاقة Siège (E-Commerce) - في حالة صيانة ومقفلة -->
+        <button type="button" disabled aria-disabled="true" onclick="return false;" class="space-choice-card relative group flex flex-col justify-between gap-5 cursor-not-allowed opacity-90 !border-amber-500/45 !bg-amber-950/15 dark:!bg-[#1b1712]/95 hover:!transform-none">
           <div class="flex items-start justify-between gap-3">
-            <div class="w-13 h-13 p-3.5 rounded-2xl bg-indigo-500/12 border border-indigo-500/25 text-indigo-600 dark:text-indigo-400 text-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div class="w-13 h-13 p-3.5 rounded-2xl bg-slate-500/15 border border-slate-500/25 text-slate-400 text-2xl flex items-center justify-center">
               <i class="fa-solid fa-cart-shopping"></i>
             </div>
-            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
-              E-Commerce
+            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-500 dark:text-amber-400 border border-amber-500/35">
+              En maintenance
             </span>
           </div>
 
-          <div>
-            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+          <div class="relative">
+            <div class="flex justify-center mb-2 text-amber-500/85 text-2xl">
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-700 dark:text-slate-200 mb-1">
               Siège
             </h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
               Espace dédié au Siège pour le traitement et la validation des commandes E-Commerce (EC).
             </p>
             <div class="flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">
-                <i class="fa-solid fa-bag-shopping mr-1"></i>Validation EC (E-Commerce)
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200/70 text-slate-600 dark:bg-slate-800/80 dark:text-slate-400 border border-slate-300/70 dark:border-slate-700/70 inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-lock text-[10px]"></i>
+                <span>Validation EC (E-Commerce)</span>
               </span>
             </div>
           </div>
 
-          <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-indigo-600 dark:text-indigo-400">
-            <span>Accéder à l'espace Siège</span>
-            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          <div class="pt-3 border-t border-amber-500/25 flex items-center justify-between text-xs font-extrabold text-amber-600 dark:text-amber-500">
+            <span>Indisponible (Maintenance)</span>
+            <i class="fa-solid fa-arrow-right opacity-75"></i>
           </div>
         </button>
 
@@ -3110,6 +3110,10 @@
     // التنقل بين الفضاءات والثيم والإشعارات
     // ==========================================
     function selectWorkspaceCategory(category) {
+      if (category === 'SIEGE') {
+        showToast('L’espace Siège (E-Commerce) est actuellement en maintenance et indisponible.', 'warning');
+        return;
+      }
       currentWorkspaceCategory = category;
       const screen = document.getElementById('spaceSelectionScreen');
       const badgeText = document.getElementById('currentSpaceBadgeText');
