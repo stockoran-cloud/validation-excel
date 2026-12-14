@@ -1031,9 +1031,9 @@
       inset: 0;
       z-index: 9000;
       background:
-        radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.16), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.16), transparent 45%),
-        rgba(241, 245, 249, 0.96);
+        radial-gradient(circle at 18% 22%, rgba(16, 185, 129, 0.22), transparent 48%),
+        radial-gradient(circle at 82% 78%, rgba(59, 130, 246, 0.2), transparent 50%),
+        linear-gradient(135deg, #061318 0%, #0b1324 55%, #090d1a 100%);
       backdrop-filter: blur(14px);
       display: flex;
       align-items: center;
@@ -1043,9 +1043,9 @@
     }
     body.dark-theme #spaceSelectionScreen {
       background:
-        radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.14), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.14), transparent 45%),
-        rgba(3, 7, 18, 0.96);
+        radial-gradient(circle at 18% 22%, rgba(16, 185, 129, 0.2), transparent 48%),
+        radial-gradient(circle at 82% 78%, rgba(59, 130, 246, 0.18), transparent 50%),
+        linear-gradient(135deg, #040d11 0%, #090f1d 55%, #060913 100%);
     }
     #spaceSelectionScreen.hidden-screen {
       opacity: 0;
@@ -1056,33 +1056,40 @@
       position: relative;
       border-radius: 1.5rem;
       padding: 1.75rem;
-      background: rgba(255, 255, 255, 0.92);
-      border: 2px solid rgba(203, 213, 225, 0.85);
-      box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.14);
+      background: rgba(20, 24, 38, 0.94);
+      border: 1.5px solid rgba(51, 65, 85, 0.85);
+      box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.55);
       cursor: pointer;
       transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
       text-align: left;
       overflow: hidden;
     }
     body.dark-theme .space-choice-card {
-      background: rgba(15, 23, 42, 0.9);
-      border-color: rgba(51, 65, 85, 0.85);
-      box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.65);
+      background: rgba(15, 23, 42, 0.94);
+      border-color: rgba(51, 65, 85, 0.9);
+      box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.75);
     }
     .space-choice-card:hover {
       transform: translateY(-6px);
     }
     .space-choice-card.card-transporteur:hover {
       border-color: #10b981;
-      box-shadow: 0 24px 50px -12px rgba(16, 185, 129, 0.28);
+      box-shadow: 0 24px 50px -12px rgba(16, 185, 129, 0.35);
+    }
+    .space-choice-card.card-siege {
+      background: linear-gradient(180deg, rgba(45, 36, 22, 0.95) 0%, rgba(28, 24, 21, 0.97) 100%) !important;
+      border: 1.5px solid rgba(217, 119, 6, 0.55) !important;
+      cursor: not-allowed !important;
+      opacity: 0.95;
     }
     .space-choice-card.card-siege:hover {
-      border-color: #6366f1;
-      box-shadow: 0 24px 50px -12px rgba(99, 102, 241, 0.28);
+      transform: none !important;
+      border-color: rgba(217, 119, 6, 0.75) !important;
+      box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.65) !important;
     }
     .space-choice-card.card-rapport:hover {
       border-color: #f59e0b;
-      box-shadow: 0 24px 50px -12px rgba(245, 158, 11, 0.28);
+      box-shadow: 0 24px 50px -12px rgba(245, 158, 11, 0.35);
     }
     .space-choice-card.card-etat-suivi:hover {
       border-color: #8b5cf6;
@@ -1215,10 +1222,10 @@
         <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center text-2xl font-extrabold shadow-lg">
           <i class="fa-solid fa-layer-group"></i>
         </div>
-        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
           Système Logistique ARVEA
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md">
+        <p class="text-xs sm:text-sm text-slate-300 max-w-md">
           Choisissez votre espace de travail pour accéder aux outils de validation, d'extraction et de rapport.
         </p>
       </div>
@@ -1227,100 +1234,103 @@
         <!-- بطاقة Transporteur -->
         <button type="button" onclick="selectWorkspaceCategory('TRANSPORTEUR')" class="space-choice-card card-transporteur group flex flex-col justify-between gap-5">
           <div class="flex items-start justify-between gap-3">
-            <div class="w-13 h-13 p-3.5 rounded-2xl bg-emerald-500/12 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div class="w-13 h-13 p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
               <i class="fa-solid fa-truck-fast"></i>
             </div>
-            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-950/90 text-emerald-300 border border-emerald-700/50">
               4 Modules
             </span>
           </div>
 
           <div>
-            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            <h3 class="text-lg font-extrabold text-white mb-1 group-hover:text-emerald-400 transition-colors">
               Transporteur
             </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
               Gestion des livraisons transporteurs, validation à domicile, stop desk, extraction PDF et export Yalidine.
             </p>
             <div class="flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-700/60">
                 <i class="fa-solid fa-house mr-1"></i>Validation DOM
               </span>
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-50 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-950/80 text-sky-300 border border-sky-700/60">
                 <i class="fa-solid fa-building mr-1"></i>Validation SD
               </span>
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-950/80 text-rose-300 border border-rose-700/60">
                 <i class="fa-solid fa-file-pdf mr-1"></i>Extraction PDF
               </span>
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-50 text-red-700 dark:bg-red-950/70 dark:text-red-300 border border-red-200/70 dark:border-red-800/60">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-950/80 text-red-300 border border-red-700/60">
                 <i class="fa-solid fa-truck-ramp-box mr-1"></i>Export Yalidine
               </span>
             </div>
           </div>
 
-          <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
+          <div class="pt-3 border-t border-slate-700/80 flex items-center justify-between text-xs font-extrabold text-emerald-400">
             <span>Accéder à l'espace Transporteur</span>
-        <!-- بطاقة Siège (E-Commerce) - في حالة صيانة ومقفلة -->
-        <button type="button" disabled aria-disabled="true" onclick="return false;" class="space-choice-card relative group flex flex-col justify-between gap-5 cursor-not-allowed opacity-90 !border-amber-500/45 !bg-amber-950/15 dark:!bg-[#1b1712]/95 hover:!transform-none">
+            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </button>
+
+        <!-- بطاقة Siège (En maintenance - مغلقة ولا يمكن الدخول إليها) -->
+        <button type="button" disabled aria-disabled="true" onclick="return false;" class="space-choice-card card-siege flex flex-col justify-between gap-5">
           <div class="flex items-start justify-between gap-3">
-            <div class="w-13 h-13 p-3.5 rounded-2xl bg-slate-500/15 border border-slate-500/25 text-slate-400 text-2xl flex items-center justify-center">
+            <div class="w-13 h-13 p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700 text-slate-400 text-2xl flex items-center justify-center">
               <i class="fa-solid fa-cart-shopping"></i>
             </div>
-            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-500 dark:text-amber-400 border border-amber-500/35">
+            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-950/90 text-amber-400 border border-amber-600/50">
               En maintenance
             </span>
           </div>
 
-          <div class="relative">
-            <div class="flex justify-center mb-2 text-amber-500/85 text-2xl">
+          <div class="flex flex-col">
+            <div class="flex justify-center mb-2 text-amber-500 text-3xl">
               <i class="fa-solid fa-screwdriver-wrench"></i>
             </div>
-            <h3 class="text-lg font-extrabold text-slate-700 dark:text-slate-200 mb-1">
+            <h3 class="text-lg font-extrabold text-white mb-1">
               Siège
             </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
               Espace dédié au Siège pour le traitement et la validation des commandes E-Commerce (EC).
             </p>
             <div class="flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200/70 text-slate-600 dark:bg-slate-800/80 dark:text-slate-400 border border-slate-300/70 dark:border-slate-700/70 inline-flex items-center gap-1.5">
-                <i class="fa-solid fa-lock text-[10px]"></i>
-                <span>Validation EC (E-Commerce)</span>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800/90 text-slate-400 border border-slate-700">
+                <i class="fa-solid fa-lock mr-1.5"></i>Validation EC (E-Commerce)
               </span>
             </div>
           </div>
 
-          <div class="pt-3 border-t border-amber-500/25 flex items-center justify-between text-xs font-extrabold text-amber-600 dark:text-amber-500">
+          <div class="pt-3 border-t border-amber-800/40 flex items-center justify-between text-xs font-extrabold text-amber-500">
             <span>Indisponible (Maintenance)</span>
-            <i class="fa-solid fa-arrow-right opacity-75"></i>
+            <i class="fa-solid fa-arrow-right opacity-70"></i>
           </div>
         </button>
 
         <!-- بطاقة Rapport -->
         <button type="button" onclick="selectWorkspaceCategory('RAPPORT')" class="space-choice-card card-rapport group flex flex-col justify-between gap-5">
           <div class="flex items-start justify-between gap-3">
-            <div class="w-13 h-13 p-3.5 rounded-2xl bg-amber-500/12 border border-amber-500/25 text-amber-600 dark:text-amber-400 text-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div class="w-13 h-13 p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 text-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
               <i class="fa-solid fa-chart-pie"></i>
             </div>
-            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-950/90 text-amber-300 border border-amber-700/50">
               Synthèse
             </span>
           </div>
 
           <div>
-            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+            <h3 class="text-lg font-extrabold text-white mb-1 group-hover:text-amber-400 transition-colors">
               Rapport
             </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
               Génération de rapports globaux, statistiques par wilaya et synthèse des validations journalières.
             </p>
             <div class="flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950/80 text-amber-300 border border-amber-700/60">
                 <i class="fa-solid fa-file-lines mr-1"></i>Rapport Journalier
               </span>
             </div>
           </div>
 
-          <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-amber-600 dark:text-amber-400">
+          <div class="pt-3 border-t border-slate-700/80 flex items-center justify-between text-xs font-extrabold text-amber-400">
             <span>Accéder à l'espace Rapport</span>
             <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
           </div>
@@ -3111,7 +3121,7 @@
     // ==========================================
     function selectWorkspaceCategory(category) {
       if (category === 'SIEGE') {
-        showToast('L’espace Siège (E-Commerce) est actuellement en maintenance et indisponible.', 'warning');
+        showToast("L'espace Siège est actuellement en maintenance.", 'warning');
         return;
       }
       currentWorkspaceCategory = category;
@@ -3522,13 +3532,12 @@
         const primaryPhone = normalizePhoneAlgerian(rawTel.split(',')[0] || rawTel);
         const isDup = primaryPhone && (phoneCounts.get(primaryPhone) || 0) > 1;
         if (isDup) {
+          row[4] = 'VRAI';
+          mainSheetRows.push(row);
           if (seenPhones.has(primaryPhone)) {
-            row[4] = 'VRAI';
             dubleRows.push(row);
           } else {
             seenPhones.add(primaryPhone);
-            row[4] = 'VRAI';
-            mainSheetRows.push(row);
           }
         } else {
           row[4] = 'FAUX';
